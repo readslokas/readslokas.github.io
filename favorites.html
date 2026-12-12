@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<style id="rsHold">html.rs-hold body{visibility:hidden}</style><script>document.documentElement.classList.add("rs-hold");setTimeout(function(){document.documentElement.classList.remove("rs-hold")},2500)</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>பிடித்தவை</title>
+<style>
+  * { -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background-image: radial-gradient( ellipse farthest-corner at 4px 4px , #D1AA49, #D1AA49 50%, #dbbf79 50%);
+    background-size: 4px 4px;
+    font-family: 'Noto Sans Tamil', 'Tiro Tamil', sans-serif;
+    color: #8B0000;
+    padding-bottom: 28px;
+    box-sizing: border-box;
+    overflow-x: hidden;
+  }
+  .header {
+    position: sticky; top: 0; z-index: 30;
+    background-color: #8B0000; color: #dbbf79;
+    display: flex; align-items: center; gap: 8px;
+    padding: 4px 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  }
+  .header h1 { margin: 0; flex: 1; font-weight: 600; font-size: clamp(14px, 4.2vw, 18px); line-height: 1.08; }
+  .home-link {
+    flex: 0 0 auto; display: flex; align-items: center; justify-content: center;
+    width: 30px; height: 30px; border-radius: 50%;
+    background: #dbbf79; text-decoration: none; font-size: 16px;
+  }
+  .header .rs-lang { font-size: 12px; padding: 3px 22px 3px 10px; background-position: right 8px center; }
+  #favPage { padding: 4px 14px 0; }
+  .to-lists { display: inline-flex; align-items: center; gap: 6px; margin: 10px 14px 0; padding: 8px 14px; border: 1.5px solid #8B0000; border-radius: 999px; color: #8B0000; font-weight: 700; font-size: 14px; text-decoration: none; }
+</style>
+</head>
+<body>
+
+  <div class="header">
+    <h1 data-rs-ui="favTitle">பிடித்தவை</h1>
+    <a class="home-link" href="home.html" aria-label="முகப்பு">&#127968;</a>
+  </div>
+
+  <a class="to-lists" href="mylists.html"><span data-rs-ui="listsTitle">என் பட்டியல்கள்</span> &rsaquo;</a>
+  <div id="favPage"></div>
+
+<script src="translit.js"></script>
+<script src="names.js"></script>
+<script src="langswitch.js"></script>
+<script src="navbar.js"></script>
+<script src="deity-icons.js"></script>
+<script src="favorites.js"></script>
+<script src="lists.js"></script>
+<script>
+  RS.fav.mountPage(document.getElementById('favPage'));
+  RS.mount({ picker: '.header', onChange: function () {
+    RS.apply();
+    RS.fav.refresh();
+  }});
+</script>
+</body>
+</html>

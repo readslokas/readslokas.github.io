@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<style id="rsHold">html.rs-hold body{visibility:hidden}</style><script>document.documentElement.classList.add("rs-hold");setTimeout(function(){document.documentElement.classList.remove("rs-hold")},2500)</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>Support the developer</title>
+<style>
+  * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background-image: radial-gradient( ellipse farthest-corner at 4px 4px , #D1AA49, #D1AA49 50%, #dbbf79 50%);
+    background-size: 4px 4px;
+    font-family: 'Noto Sans Tamil', 'Tiro Tamil', sans-serif;
+    color: #8B0000;
+    padding-bottom: 32px;
+    overflow-x: hidden;
+  }
+  .header {
+    position: sticky; top: 0; z-index: 30;
+    background-color: #8B0000; color: #dbbf79;
+    display: flex; align-items: center; gap: 8px;
+    padding: 4px 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  }
+  .header h1 { margin: 0; flex: 1; font-weight: 600; font-size: clamp(14px, 4.2vw, 18px); line-height: 1.08; }
+  .home-link {
+    flex: 0 0 auto; display: flex; align-items: center; justify-content: center;
+    width: 30px; height: 30px; border-radius: 50%;
+    background: #dbbf79; text-decoration: none; font-size: 16px;
+  }
+  .header .rs-lang { font-size: 12px; padding: 3px 22px 3px 10px; background-position: right 8px center; }
+
+  .wrap { max-width: 520px; margin: 0 auto; padding: 46px 16px 0; }
+  .card {
+    position: relative;
+    background: #fffaf0;
+    border: 1.5px solid rgba(139,0,0,0.5);
+    border-radius: 18px;
+    padding: 46px 18px 22px;
+    text-align: center;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.2);
+  }
+  .heart {
+    position: absolute; left: 50%; top: -34px; transform: translateX(-50%);
+    width: 68px; height: 68px; border-radius: 50%;
+    background: #8B0000; border: 3px solid #dbbf79;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+  }
+  .heart svg { width: 32px; height: 32px; fill: #dbbf79; }
+  .card h2 { margin: 0 0 10px; font-size: 20px; font-weight: 700; }
+  .intro { margin: 0 0 14px; font-size: 15.5px; line-height: 1.65; color: #5b2a14; }
+  .causes { display: flex; flex-direction: column; gap: 10px; margin: 4px 0 14px; text-align: left; }
+  .cause { display: flex; align-items: center; gap: 12px; padding: 10px 12px; background: linear-gradient(135deg, #fff3d6, #fde9b8); border: 1px solid rgba(160,106,47,0.45); border-radius: 14px; }
+  .cause .ic { flex: 0 0 auto; width: 52px; height: 52px; border-radius: 50%; background: #fffaf0; border: 2px solid #D1AA49; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 4px rgba(0,0,0,0.18); }
+  .cause .ic svg { width: 32px; height: 32px; fill: none; stroke: #8B0000; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .cause .tx { min-width: 0; }
+  .cause .ct { font-size: 15.5px; font-weight: 700; color: #8B0000; line-height: 1.25; }
+  .cause .cd { margin-top: 2px; font-size: 13px; color: #6b3a1a; line-height: 1.4; }
+  .closing { margin: 0 0 16px; padding: 10px 12px; font-size: 14.5px; font-weight: 700; line-height: 1.5; color: #8B0000; background: rgba(209,170,73,0.22); border-radius: 12px; border: 1px dashed rgba(139,0,0,0.4); }
+  .orn { margin: 0 0 12px; color: #D1AA49; letter-spacing: 8px; font-size: 14px; }
+
+  .label { margin: 4px 0 8px; font-size: 13px; font-weight: 700; color: #a06a2f; }
+  .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 16px; }
+  .chip {
+    font: inherit; font-size: 15px; font-weight: 700; color: #8B0000;
+    background: transparent; border: 1.5px solid #8B0000; border-radius: 999px;
+    padding: 8px 16px; cursor: pointer;
+  }
+  .chip.on { background: #8B0000; color: #fffaf0; }
+
+  .btn {
+    display: block; width: 100%; font: inherit; font-size: 16px; font-weight: 700;
+    text-align: center; text-decoration: none; cursor: pointer;
+    padding: 13px 14px; border-radius: 12px; margin-top: 10px;
+  }
+  .btn.primary { background: #8B0000; color: #fffaf0; border: 1.5px solid #8B0000; }
+  .btn.primary:active { background: #6e0000; }
+  .btn.ghost { background: transparent; color: #8B0000; border: 1.5px solid #8B0000; font-size: 15px; }
+  .btn.ghost:active { background: rgba(139,0,0,0.07); }
+  .upiid { margin-top: 12px; font-size: 13px; color: #5b2a14; word-break: break-all; }
+  .hint { margin: 10px 0 0; font-size: 12.5px; line-height: 1.5; color: #7a5a3e; }
+
+  .other { margin-top: 22px; padding-top: 14px; border-top: 1px solid rgba(139,0,0,0.2); }
+  .qr { margin-top: 18px; }
+  .qr .label { margin-bottom: 8px; }
+  .qr a, .qr .box { display: block; width: min(250px, 78%); margin: 0 auto; padding: 8px; background: #fff; border-radius: 14px; border: 1.5px solid rgba(139,0,0,0.5); }
+  .qr img { display: block; width: 100%; height: auto; }
+  .none { margin: 6px 0 4px; font-size: 14px; color: #7a5a3e; }
+  .thanks { margin: 22px 0 0; font-size: 17px; font-weight: 700; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+
+  <div class="header">
+    <h1 data-rs-ui="supportTitle">பங்களிக்க விரும்புகிறீர்களா?</h1>
+    <a class="home-link" href="home.html" aria-label="முகப்பு">&#127968;</a>
+  </div>
+
+  <div class="wrap">
+    <div class="card">
+      <div class="heart" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 21.2l-1.4-1.3C5.4 15.2 2 12.1 2 8.3 2 5.2 4.4 3 7.4 3c1.7 0 3.4.8 4.6 2.1C13.2 3.8 14.9 3 16.6 3 19.6 3 22 5.2 22 8.3c0 3.8-3.4 6.9-8.6 11.6L12 21.2z"/></svg>
+      </div>
+
+      <h2 data-rs-ui="supportTitle">பங்களிக்க விரும்புகிறீர்களா?</h2>
+      <p class="orn" aria-hidden="true">&#10048; &#10048; &#10048;</p>
+      <p class="intro" data-rs-ui="supportIntro"></p>
+
+      <div class="causes">
+        <div class="cause"><span class="ic" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M8 11c-3 0-5-2-5-4 2 0 4 1 5.5 2.5M24 11c3 0 5-2 5-4-2 0-4 1-5.5 2.5"/><path d="M9.5 9.5C9 7 10 5 12 4.5M22.5 9.5C23 7 22 5 20 4.5"/><path d="M9.5 9.5c-1 3-1 6 0 9 1 4 3 6 6.500 6s5.500-2 6.500-6c1-3 1-6 0-9-3-1.500-9-1.500-13 0z"/><ellipse cx="16" cy="21.500" rx="4.500" ry="3"/><circle cx="12.500" cy="14.500" r=".8"/><circle cx="19.500" cy="14.500" r=".8"/><circle cx="14.500" cy="21.500" r=".4"/><circle cx="17.500" cy="21.500" r=".4"/></svg></span><span class="tx"><div class="ct" data-rs-ui="causeCowT"></div><div class="cd" data-rs-ui="causeCowD"></div></span></div>
+        <div class="cause"><span class="ic" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 15h22c0 6-4.500 10.500-11 10.500S5 21 5 15z"/><path d="M11 25.500h10"/><path d="M12 11c-1.500-1.500 1.500-2.500 0-4.500M16 11c-1.500-1.500 1.500-2.500 0-4.500M20 11c-1.500-1.500 1.500-2.500 0-4.500"/></svg></span><span class="tx"><div class="ct" data-rs-ui="causeAnnT"></div><div class="cd" data-rs-ui="causeAnnD"></div></span></div>
+        <div class="cause"><span class="ic" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 3v3"/><path d="M13.500 8h5L20 11H12z"/><path d="M11 11h10l1.500 4h-13z"/><path d="M9.500 15h13l2 5h-17z"/><path d="M7 20h18v8H7z"/><path d="M13.500 28v-5a2.500 2.500 0 0 1 5 0v5"/></svg></span><span class="tx"><div class="ct" data-rs-ui="causeTempT"></div><div class="cd" data-rs-ui="causeTempD"></div></span></div>
+      </div>
+
+      <!-- UPI: shown only when an upiId is set in donate-config.js -->
+      <div id="upi" hidden>
+        <div class="label" data-rs-ui="supportAmount"></div>
+        <div class="chips" id="chips"></div>
+        <button class="btn primary" id="payBtn" type="button" data-rs-ui="supportPay"></button>
+        <button class="btn ghost" id="copyBtn" type="button" data-rs-ui="supportCopy"></button>
+        <div class="upiid" id="upiId" data-rs-skip></div>
+        <p class="hint" data-rs-ui="supportHint"></p>
+      </div>
+
+      <!-- QR codes from donate-config.js -->
+      <div id="qrs"></div>
+
+      <!-- other links from donate-config.js -->
+      <div id="other" class="other" hidden>
+        <div class="label" data-rs-ui="supportOther"></div>
+        <div id="links"></div>
+      </div>
+
+      <!-- nothing configured yet -->
+      <p id="none" class="none" data-rs-ui="supportNone" hidden></p>
+
+      <p class="thanks" data-rs-ui="supportThanks"></p>
+    </div>
+  </div>
+
+<script src="translit.js"></script>
+<script src="names.js"></script>
+<script src="langswitch.js"></script>
+<script src="navbar.js"></script>
+<script src="donate-config.js"></script>
+<script>
+(function () {
+  var C = window.RS_DONATE || {};
+  var upiOk = /^[\w.\-]{2,}@[\w.\-]{2,}$/.test(C.upiId || '');
+  var links = (C.links || []).filter(function (l) { return l && l.label && /^https?:\/\//.test(l.url || ''); });
+  var amount = 0;
+
+  function $(id) { return document.getElementById(id); }
+
+  // ---- UPI ----
+  if (upiOk) {
+    $('upi').hidden = false;
+    $('upiId').textContent = C.upiId;
+
+    var chips = $('chips');
+    (C.amounts || []).forEach(function (a) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip';
+      b.setAttribute('data-rs-skip', '');
+      b.textContent = '₹' + a;
+      b.addEventListener('click', function () {
+        amount = (amount === a) ? 0 : a;               // tap again to clear
+        Array.prototype.forEach.call(chips.children, function (c) {
+          c.classList.toggle('on', c === b && amount === a);
+        });
+      });
+      chips.appendChild(b);
+    });
+    if (!(C.amounts || []).length) $('upi').querySelector('.label').hidden = true;
+
+    $('payBtn').addEventListener('click', function () {
+      var q = 'pa=' + encodeURIComponent(C.upiId) +
+              '&pn=' + encodeURIComponent(C.name || 'Developer') +
+              (amount ? '&am=' + amount + '.00' : '') +
+              '&cu=INR&tn=' + encodeURIComponent(C.note || 'Support');
+      window.location.href = 'upi://pay?' + q;         // the app hands this to the UPI app
+    });
+
+    $('copyBtn').addEventListener('click', function () {
+      var btn = this, done = function () {
+        btn.textContent = RS.t('supportCopied');
+        setTimeout(function () { btn.textContent = RS.t('supportCopy'); }, 1600);
+      };
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = C.upiId;
+        ta.setAttribute('readonly', '');
+        ta.style.cssText = 'position:fixed;left:-9999px;top:0;';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        done();
+      } catch (e) {
+        if (navigator.clipboard) navigator.clipboard.writeText(C.upiId).then(done, function () {});
+      }
+    });
+  }
+
+  // ---- other links ----
+  if (links.length) {
+    $('other').hidden = false;
+    // with no UPI the "Other ways" label is redundant
+    if (!upiOk) { $('other').style.cssText = 'margin-top:0;padding-top:0;border-top:0;'; $('other').querySelector('.label').hidden = true; }
+    links.forEach(function (l) {
+      var a = document.createElement('a');
+      a.className = 'btn ghost';
+      a.href = l.url;
+      a.setAttribute('data-rs-skip', '');
+      a.textContent = l.label;
+      $('links').appendChild(a);
+    });
+  }
+
+  // ---- QR codes ----
+  var qrs = (C.qrs || []).filter(function (q) { return q && q.img; });
+  qrs.forEach(function (q) {
+    var wrap = document.createElement('div');
+    wrap.className = 'qr';
+    var lab = document.createElement('div');
+    lab.className = 'label';
+    lab.setAttribute('data-rs-ui', q.key || 'supportQrOther');
+    wrap.appendChild(lab);
+    var holder = /^(https|upi):\/\//.test(q.url || '') ? document.createElement('a') : document.createElement('div');
+    if (holder.tagName === 'A') holder.href = q.url; else holder.className = 'box';
+    var im = document.createElement('img');
+    im.src = q.img; im.alt = 'QR';
+    holder.appendChild(im);
+    wrap.appendChild(holder);
+    $('qrs').appendChild(wrap);
+  });
+
+  if (!upiOk && !links.length && !qrs.length) $('none').hidden = false;
+
+  RS.mount({ picker: '.header', onChange: function () { RS.apply(); } });
+})();
+</script>
+</body>
+</html>

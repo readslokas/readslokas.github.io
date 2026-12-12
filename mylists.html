@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<style id="rsHold">html.rs-hold body{visibility:hidden}</style><script>document.documentElement.classList.add("rs-hold");setTimeout(function(){document.documentElement.classList.remove("rs-hold")},2500)</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>My lists</title>
+<style>
+  * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background-image: radial-gradient( ellipse farthest-corner at 4px 4px , #D1AA49, #D1AA49 50%, #dbbf79 50%);
+    background-size: 4px 4px;
+    font-family: 'Noto Sans Tamil', 'Tiro Tamil', sans-serif;
+    color: #8B0000; padding-bottom: 40px; overflow-x: hidden;
+  }
+  .header { position: sticky; top: 0; z-index: 30; background-color: #8B0000; color: #dbbf79;
+    display: flex; align-items: center; gap: 8px; padding: 4px 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.3); }
+  .header h1 { margin: 0; flex: 1; font-weight: 600; font-size: clamp(14px, 4.2vw, 18px); line-height: 1.08; }
+  .home-link { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; width: 30px; height: 30px;
+    border-radius: 50%; background: #dbbf79; text-decoration: none; font-size: 16px; }
+  .header .rs-lang { font-size: 12px; padding: 3px 22px 3px 10px; background-position: right 8px center; }
+
+  #listsPage { padding: 8px 14px 0; }
+  .tools { display: flex; gap: 8px; padding: 6px 0 8px; }
+  .tbtn { flex: 1; font: inherit; font-size: 14.5px; font-weight: 700; color: #8B0000; background: transparent;
+    border: 1.5px solid #8B0000; border-radius: 10px; padding: 9px 10px; cursor: pointer; }
+  .tbtn.fill { background: #8B0000; color: #fffaf0; }
+  .tbtn:active { opacity: .8; }
+  .none { padding: 20px 4px; font-size: .95em; color: #6b3a1a; line-height: 1.6; }
+
+  .ml { margin-top: 8px; background: rgba(255,250,240,0.55); border: 1px solid rgba(139,0,0,0.3); border-radius: 12px; overflow: hidden; }
+  .ml > summary { list-style: none; display: flex; align-items: center; gap: 6px; cursor: pointer; user-select: none;
+    padding: 11px 10px; font-size: 17px; font-weight: 700; color: #8B0000; }
+  .ml > summary::-webkit-details-marker { display: none; }
+  .ml .gname { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .ml .gcount { font-size: .62em; font-weight: 400; color: #a06a2f; }
+  .ml .gchev { font-size: 12px; transition: transform .2s; }
+  .ml[open] > summary .gchev { transform: rotate(180deg); }
+  .ml[open] > summary { border-bottom: 1px solid rgba(139,0,0,0.2); }
+  .body { padding: 0 8px 8px 8px; }
+
+  .ib { flex: 0 0 auto; width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid #8B0000; background: #fffaf0;
+    color: #8B0000; font: inherit; font-size: 15px; line-height: 1; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; }
+  .ib:active { background: rgba(139,0,0,0.12); }
+  .ib[disabled] { opacity: .3; }
+  .ib.grab { font-size: 20px; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+  .items li.dragging, .ml.dragging { background: #fff3d0; box-shadow: 0 4px 14px rgba(0,0,0,0.35); }
+  #listsPage.is-dragging .ml .body { display: none; }
+  .shifting { transition: transform .16s ease; }
+  .dragging { transition: none !important; z-index: 6; position: relative; }
+  .ib.del { border-color: #b03030; color: #b03030; }
+
+  .items { list-style: none; margin: 0; padding: 0; }
+  .items li { display: flex; align-items: center; gap: 6px; border-bottom: 1px solid rgba(139,0,0,0.15); }
+  .items li > a { flex: 1; min-width: 0; display: flex; gap: 9px; align-items: baseline; padding: 10px 4px;
+    color: #8B0000; text-decoration: none; font-size: 1.05em; }
+  .items li > a:active { background: rgba(139,0,0,0.06); }
+  .fnum { flex: 0 0 auto; min-width: 2.6em; font-size: .8em; color: #a06a2f; }
+  .fttl { flex: 1; min-width: 0; line-height: 1.35; }
+  .empty { padding: 12px 4px; font-size: .9em; color: #7a5a3e; }
+  .addbtn { margin-top: 8px; width: 100%; }
+
+  .shade { position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,.5); display: flex; align-items: flex-end; justify-content: center; }
+  .sheet { width: 100%; max-width: 560px; max-height: 86vh; background: #fffaf0; border-radius: 16px 16px 0 0;
+    padding: 14px 14px 16px; display: flex; flex-direction: column; box-shadow: 0 -4px 16px rgba(0,0,0,.3); }
+  .sheet h2 { margin: 0 0 10px; font-size: 16px; }
+  .sheet input[type=text], .sheet input[type=search] { width: 100%; font: inherit; font-size: 16px; padding: 10px 12px;
+    border: 1.5px solid #8B0000; border-radius: 10px; background: #fff; color: #333; }
+  .row { display: flex; gap: 8px; margin-top: 12px; }
+  .err { color: #b03030; font-size: 13px; margin-top: 6px; min-height: 1em; }
+  .res { overflow-y: auto; margin-top: 8px; flex: 1; -webkit-overflow-scrolling: touch; }
+  .res .lab { font-size: 12.5px; font-weight: 700; color: #a06a2f; padding: 6px 2px; }
+  .res .it { display: flex; align-items: center; gap: 8px; padding: 8px 2px; border-bottom: 1px solid rgba(139,0,0,0.15); }
+  .res .it .t { flex: 1; min-width: 0; font-size: 15px; line-height: 1.3; }
+  .res .it .c { display: block; font-size: 11.5px; color: #a06a2f; }
+  .res .it.in .ib { background: #8B0000; color: #ffd24a; }
+</style>
+</head>
+<body>
+  <div class="header">
+    <h1 data-rs-ui="listsTitle">என் பட்டியல்கள்</h1>
+    <a class="home-link" href="home.html" aria-label="Home">&#127968;</a>
+  </div>
+  <div id="listsPage"></div>
+
+<script src="translit.js"></script>
+<script src="names.js"></script>
+<script src="langswitch.js"></script>
+<script src="navbar.js"></script>
+<script src="favorites.js"></script>
+<script src="lists.js"></script>
+<script>
+  RS.lists.mountPage(document.getElementById('listsPage'));
+  RS.mount({ picker: '.header', onChange: function () { RS.apply(); RS.lists.refresh(); } });
+</script>
+</body>
+</html>

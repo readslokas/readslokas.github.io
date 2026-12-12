@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<style id="rsHold">html.rs-hold body{visibility:hidden}</style><script>document.documentElement.classList.add("rs-hold");setTimeout(function(){document.documentElement.classList.remove("rs-hold")},2500)</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>திருவிசைப்பா · திருப்பல்லாண்டு</title>
+<style>
+  * { -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background-image: radial-gradient( ellipse farthest-corner at 4px 4px , #D1AA49, #D1AA49 50%, #dbbf79 50%);
+    background-size: 4px 4px;
+    font-family: 'Noto Sans Tamil', 'Tiro Tamil', sans-serif;
+    color: #8B0000;
+    padding-bottom: 28px;
+    box-sizing: border-box;
+    overflow-x: hidden;
+  }
+
+  .header {
+    background-color: #8B0000;
+    color: #dbbf79;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  }
+  .header h1 {
+    margin: 0; flex: 1;
+    font-weight: 600;
+    font-size: clamp(15px, 4.6vw, 22px);
+    line-height: 1.08;
+  }
+  .home-link {
+    flex: 0 0 auto;
+    display: flex; align-items: center; justify-content: center;
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: #dbbf79;
+    text-decoration: none;
+    font-size: 19px;
+  }
+
+  .search-wrap { padding: 14px 14px 6px; }
+  .search-box {
+    position: relative; display: flex; align-items: center;
+    background: #fffaf0; border: 2px solid #8B0000;
+    border-radius: 999px; padding: 2px 6px 2px 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.15) inset;
+  }
+  .search-box svg { flex: 0 0 auto; width: 18px; height: 18px; opacity: 0.7; }
+  #searchInput {
+    flex: 1; border: none; outline: none; background: transparent;
+    font-size: 16px; padding: 10px 8px; color: #5a1a1a;
+    font-family: inherit; min-width: 0;
+  }
+  #searchInput::placeholder { color: #b08a5a; }
+  #clearSearch {
+    display: none; border: none; background: #8B0000; color: #dbbf79;
+    width: 26px; height: 26px; border-radius: 50%;
+    font-size: 15px; line-height: 1; cursor: pointer; flex: 0 0 auto;
+  }
+
+  .chips {
+    display: block;
+    padding: 7px 0 0;
+  }
+  .chiprow { display: flex; flex-wrap: nowrap; gap: 5px; overflow-x: auto; padding: 0 12px 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .chiprow::-webkit-scrollbar { display: none; }
+  .chiprow .chip { flex: 0 0 auto; white-space: nowrap; }
+  .chip {
+    display: inline-block;
+    background: #fffaf0;
+    border: 1.5px solid #8B0000;
+    border-radius: 999px;
+    color: #8B0000;
+    font-size: 12.5px;
+    line-height: 1.15;
+    padding: 4px 9px;
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.10);
+  }
+  .chip:active { transform: scale(0.97); }
+  .chip.on {
+    background: #8B0000;
+    border-color: #8B0000;
+    color: #dbbf79;
+    font-weight: 700;
+  }
+
+  .count {
+    padding: 10px 16px 0;
+    font-size: 13px;
+    color: #6b3a1a;
+  }
+
+  #list { list-style: none; margin: 0; padding: 4px 14px 0; }
+  #list li { border-bottom: 1px solid rgba(139,0,0,0.15); }
+  #list a {
+    display: flex; gap: 9px; align-items: baseline;
+    padding: 10px 4px; text-decoration: none; color: #8B0000;
+    font-size: 1.05em;
+  }
+  #list a:active { background: rgba(139,0,0,0.06); }
+  .num {
+    flex: 0 0 auto; min-width: 2.6em;
+    font-size: 0.8em; color: #a06a2f;
+  }
+  .ttl { flex: 1; line-height: 1.35; }
+  .venue { display: block; font-size: 0.72em; color: #a06a2f; margin-top: 2px; }
+  .vhead {
+    padding: 12px 4px 5px; margin-top: 4px;
+    font-size: 1.02em; font-weight: 700; color: #8B0000;
+    border-bottom: 1px solid rgba(139,0,0,0.28);
+  }
+  #empty { display: none; padding: 18px 6px; color: #6b3a1a; }
+  #list > li { content-visibility: auto; contain-intrinsic-size: auto 52px; }
+</style>
+<style id="rs-compact">
+  /* compact, always-visible header + search */
+  .header { position: sticky; top: 0; z-index: 30; padding: 4px 10px; gap: 8px; }
+  .header h1 { font-size: clamp(14px, 4.2vw, 18px); }
+  .menu-btn { width: 32px; height: 32px; gap: 4px; }
+  .menu-btn span { width: 20px; height: 2.5px; }
+  .home-link { width: 30px; height: 30px; font-size: 16px; }
+  .header .rs-lang { font-size: 12px; padding: 3px 22px 3px 10px; background-position: right 8px center; }
+  .search-wrap {
+    position: sticky; top: var(--rs-hdr-h, 38px); z-index: 29;
+    padding: 5px 10px 5px;
+    background-color: #dbbf79;
+    background-image: radial-gradient(ellipse farthest-corner at 4px 4px, #D1AA49, #D1AA49 50%, #dbbf79 50%);
+    background-size: 4px 4px;
+    box-shadow: 0 2px 3px rgba(0,0,0,0.08);
+  }
+  .search-box { padding: 0 4px 0 12px; border-width: 1.5px; }
+  .search-box svg { width: 15px; height: 15px; }
+  #searchInput { padding: 6px 6px; font-size: 15px; }
+  #clearSearch { width: 22px; height: 22px; font-size: 13px; }
+</style>
+<script>
+  (function () {
+    // The search bar sticks just under the header, so it needs the header's
+    // exact height. That height changes after load (script switch, the
+    // picker being added, fonts arriving, a title wrapping), so watch the
+    // header itself rather than measuring once. Use the fractional height:
+    // a rounded-down value let the search bar slide a little under it.
+    var watched = null;
+    function setH() {
+      var h = document.querySelector('.header');
+      if (!h) return;
+      var px = Math.ceil(h.getBoundingClientRect().height * 100) / 100;
+      document.documentElement.style.setProperty('--rs-hdr-h', px + 'px');
+      if (!watched && window.ResizeObserver) {
+        watched = new ResizeObserver(setH);
+        watched.observe(h);
+      }
+    }
+    window.addEventListener('load', setH);
+    window.addEventListener('resize', setH);
+    document.addEventListener('DOMContentLoaded', setH);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(setH);
+  })();
+</script>
+</head>
+<body>
+
+  <div class="header">
+    <h1>திருவிசைப்பா · திருப்பல்லாண்டு</h1>
+    <a class="home-link" href="home.html" aria-label="முகப்பு">&#127968;</a>
+  </div>
+
+  <div class="search-wrap">
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#8B0000" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input id="searchInput" type="text" placeholder="திருவிசைப்பா தேட..." autocomplete="off">
+      <button id="clearSearch" onclick="clearSearch()">&times;</button>
+    </div>
+  </div>
+
+  <div class="chips" id="letterChips"></div>
+
+  <div class="count" id="count"></div>
+  <ul id="list"></ul>
+  <div id="empty">பொருந்தும் பதிகம் இல்லை</div>
+
+<script src="translit.js"></script>
+<script src="names.js"></script>
+<script src="langswitch.js"></script>
+<script src="navbar.js"></script>
+<script src="favorites.js"></script>
+<script src="lists.js"></script>
+<script>
+var SONGS = [{"n": 1, "d": "9.001", "t": "ஒளிவளர் விளக்கே உலப்பிலா ஒன்றே", "h": "thirumurai_9_001.html", "v": "கோயில்", "g": "அ - ஓ", "k": "ஒளிவளர் விளக்கே உலப்பிலா ஒன்றே ஒளிவளர் விளக்கே உலப்பிலா ஒன்றே உணர்வுசூழ் கடந்ததோர் உணர்வே தெளிவளர் பளிங்கின் திரள்மணிக் கோயில் பஞ்சமம் திருமாளிகைத் தேவர் திருவிசைப்பா", "b": 1}, {"n": 2, "d": "9.002", "t": "உயர்கொடி யாடை மிடைபட லத்தின்", "h": "thirumurai_9_002.html", "v": "கோயில்", "g": "அ - ஓ", "k": "உயர்கொடி யாடை மிடைபட லத்தின் உயர்கொடி யாடை மிடைபட லத்தின் ஓமதூ மப்பட லத்தின் பியர்நெடு மாடத் தகிற்புகைப் கோயில் பஞ்சமம் திருமாளிகைத் தேவர் திருவிசைப்பா", "b": 1}, {"n": 3, "d": "9.003", "t": "உறவா கியயோ கமும்போ கமுமாய்", "h": "thirumurai_9_003.html", "v": "கோயில்", "g": "அ - ஓ", "k": "உறவா கியயோ கமும்போ கமுமாய் உறவா கியயோ கமும்போ கமுமாய் உயிராளீ என்னும்என் பொன்ஒருநாள் சிறவா தவர்புரஞ் செற்ற கோயில் பஞ்சமம் திருமாளிகைத் தேவர் திருவிசைப்பா", "b": 1}, {"n": 4, "d": "9.004", "t": "இணங்கிலா ஈசன் நேசத் திருந்தசித்", "h": "thirumurai_9_004.html", "v": "கோயில்", "g": "அ - ஓ", "k": "இணங்கிலா ஈசன் நேசத் திருந்தசித் இணங்கிலா ஈசன் நேசத் திருந்தசித் தத்தி னேற்கு மணங்கொள்சீர்த் தில்லை வாணன் மணவடி கோயில் காந்தாரம் திருமாளிகைத் தேவர் திருவிசைப்பா", "b": 1}, {"n": 5, "d": "9.005", "t": "ஏகநா யகனை இமையவர்க் கரசை", "h": "thirumurai_9_005.html", "v": "திருவீழிமிழலை", "g": "அ - ஓ", "k": "ஏகநா யகனை இமையவர்க் கரசை ஏகநா யகனை இமையவர்க் கரசை என்னுயிர்க் கமுதினை எதிர்இல் போகநா யகனைப் புயல்வணற் திருவீழிமிழலை பஞ்சமம் சேந்தனார் திருவிசைப்பா", "b": 2}, {"n": 6, "d": "9.006", "t": "பொய்யாத வேதியர் சாந்தைமெய்ப் புகழாள", "h": "thirumurai_9_006.html", "v": "திருவாவடுதுறை", "g": "ந - போ", "k": "பொய்யாத வேதியர் சாந்தைமெய்ப் புகழாள பொய்யாத வேதியர் சாந்தைமெய்ப் புகழாள ராயிரம் பூசுரர் மெய்யே திருப்பணி செய்சீர் மிகுகா திருவாவடுதுறை பஞ்சமம் சேந்தனார் திருவிசைப்பா", "b": 2}, {"n": 7, "d": "9.007", "t": "மாலுலா மனந்தந் தென்கையிற் சங்கம்", "h": "thirumurai_9_007.html", "v": "திருவிடைக்கழி", "g": "ம - வே", "k": "மாலுலா மனந்தந் தென்கையிற் சங்கம் மாலுலா மனந்தந் தென்கையிற் சங்கம் வவ்வினான் மலைமகள் மதலை மேலுலாந் தேவர் குலமுழு திருவிடைக்கழி பஞ்சமம் சேந்தனார் திருவிசைப்பா", "b": 2}, {"n": 8, "d": "9.008", "t": "கணம்விரி குடுமிச் செம்மணிக் கவைநாக்", "h": "thirumurai_9_008.html", "v": "கோயில்", "g": "க - கோ", "k": "கணம்விரி குடுமிச் செம்மணிக் கவைநாக் கணம்விரி குடுமிச் செம்மணிக் கவைநாக் கறையணற் கட்செவிப் பகுவாய் பணம்விரி துத்திப் பொறிகொள்வெள் கோயில் புறநீர்மை கருவூர்த் தேவர் திருவிசைப்பா", "b": 3}, {"n": 9, "d": "9.009", "t": "கலைகடம் பொருளும் அறிவுமாய் என்னைக்", "h": "thirumurai_9_009.html", "v": "திருக்களந்தை ஆதித்தேச்சரம்", "g": "க - கோ", "k": "கலைகடம் பொருளும் அறிவுமாய் என்னைக் கலைகடம் பொருளும் அறிவுமாய் என்னைக் கற்பினிற் பெற்றெடுத் தெனக்கே முலைகடந் தருளுந் தாயினும் திருக்களந்தை ஆதித்தேச்சரம் புறநீர்மை கருவூர்த் தேவர் திருவிசைப்பா", "b": 3}, {"n": 10, "d": "9.010", "t": "தளிரொளி மணிப்பூம் பதம்சிலம் பலம்பச்", "h": "thirumurai_9_010.html", "v": "திருக்கீழ்க்கோட்டூர் மணியம்பலம்", "g": "ச - தோ", "k": "தளிரொளி மணிப்பூம் பதம்சிலம் பலம்பச் தளிரொளி மணிப்பூம் பதம்சிலம் பலம்பச் சடைவிரித் தலையெறி கங்கைத் தெளிரொளி மணிநீர்த் திவலைமுத் திருக்கீழ்க்கோட்டூர் மணியம்பலம் பஞ்சமம் கருவூர்த் தேவர் திருவிசைப்பா", "b": 3}, {"n": 11, "d": "9.011", "t": "புவனநா யகனே அகவுயிர்க் கமுதே", "h": "thirumurai_9_011.html", "v": "திருமுகத்தலை", "g": "ந - போ", "k": "புவனநா யகனே அகவுயிர்க் கமுதே புவனநா யகனே அகவுயிர்க் கமுதே பூரணா ஆரணம் பொழியும் பவளவாய் மணியே பணிசெய்வார்க் திருமுகத்தலை பஞ்சமம் கருவூர்த் தேவர் திருவிசைப்பா", "b": 3}, {"n": 12, "d": "9.012", "t": "நீரோங்கி வளர்கமலம் நீர்பொருந்தாத் தன்மையன்றே", "h": "thirumurai_9_012.html", "v": "திரைலோக்கிய சுந்தரம்", "g": "ந - போ", "k": "நீரோங்கி வளர்கமலம் நீர்பொருந்தாத் தன்மையன்றே நீரோங்கி வளர்கமலம் நீர்பொருந்தாத் தன்மையன்றே ஆரோங்கிமுகம் மலர்ந்தாங் கருவினையேன் திறம்மறந்தின் றூரோங்கும் பழிபாரா திரைலோக்கிய சுந்தரம் காந்தாரம் கருவூர்த் தேவர் திருவிசைப்பா", "b": 3}, {"n": 13, "d": "9.013", "t": "அன்னமாய் விசும்பு பறந்தயன் தேட", "h": "thirumurai_9_013.html", "v": "கங்கைகொண்ட சோளேச்சரம்", "g": "அ - ஓ", "k": "அன்னமாய் விசும்பு பறந்தயன் தேட அன்னமாய் விசும்பு பறந்தயன் தேட அங்ஙனே பெரியநீ சிறிய என்னைஆள் விரும்பி என்மனம் கங்கைகொண்ட சோளேச்சரம் பஞ்சமம் கருவூர்த் தேவர் திருவிசைப்பா", "b": 3}, {"n": 14, "d": "9.014", "t": "திருவருள் புரிந்தாள் ஆண்டுகொண் டிங்ஙன்", "h": "thirumurai_9_014.html", "v": "திருப்பூவணம்", "g": "ச - தோ", "k": "திருவருள் புரிந்தாள் ஆண்டுகொண் டிங்ஙன் திருவருள் புரிந்தாள் ஆண்டுகொண் டிங்ஙன் சிறியனுக் கினியது காட்டிப் பெரிதருள் புரிந்தா னந்தமே திருப்பூவணம் பஞ்சமம் கருவூர்த் தேவர் திருவிசைப்பா", "b": 3}, {"n": 15, "d": "9.015", "t": "பெரியவா கருணை இளநிலா வெறிக்கும்", "h": "thirumurai_9_015.html", "v": "திருச்சாட்டியக்குடி", "g": "ந - போ", "k": "பெரியவா கருணை இளநிலா வெறிக்கும் பெரியவா கருணை இளநிலா வெறிக்கும் பிறைதவழ் சடைமொழுப் பவிழ்ந்து சரியுமா சுழியம் குழைமிளிர்ந் திருச்சாட்டியக்குடி பஞ்சமம் கருவூர்த் தேவர் திருவிசைப்பா", "b": 3}, {"n": 16, "d": "9.016", "t": "உலகெலாம் தொழவந் தெழுக திர்ப்பரிதி", "h": "thirumurai_9_016.html", "v": "தஞ்சை இராசராசேச்சரம்", "g": "அ - ஓ", "k": "உலகெலாம் தொழவந் தெழுக திர்ப்பரிதி உலகெலாம் தொழவந் தெழுக திர்ப்பரிதி ஒன்றுநூ றாயிர கோடி அலகெலாம் பொதிந்த திருவுடம் தஞ்சை இராசராசேச்சரம் பஞ்சமம் கருவூர்த் தேவர் திருவிசைப்பா", "b": 3}, {"n": 17, "d": "9.017", "t": "வெய்யசெஞ் சோதி மண்டலம் பொலிய", "h": "thirumurai_9_017.html", "v": "திருவிடைமருதூர்", "g": "ம - வே", "k": "வெய்யசெஞ் சோதி மண்டலம் பொலிய வெய்யசெஞ் சோதி மண்டலம் பொலிய வீங்கிருள் நடுநல்யா மத்தோர் பையசெம் பாந்தள் பருமணி திருவிடைமருதூர் பஞ்சமம் கருவூர்த் தேவர் திருவிசைப்பா", "b": 3}, {"n": 18, "d": "9.018", "t": "கைக்குவான் முத்தின் சரிவளை பெய்து", "h": "thirumurai_9_018.html", "v": "திருவாரூர்", "g": "க - கோ", "k": "கைக்குவான் முத்தின் சரிவளை பெய்து கைக்குவான் முத்தின் சரிவளை பெய்து கழுத்தில்ஓர் தனிவடங் கட்டி முக்கண்நா யகராய்ப் பவனிபோந் திருவாரூர் பஞ்சமம் பூந்துருத்தி நம்பி காடநம்பி திருவிசைப்பா", "b": 4}, {"n": 19, "d": "9.019", "t": "முத்து வயிரமணி மாணிக்க மாலைகண்மேற்", "h": "thirumurai_9_019.html", "v": "கோயில்", "g": "ம - வே", "k": "முத்து வயிரமணி மாணிக்க மாலைகண்மேற் முத்து வயிரமணி மாணிக்க மாலைகண்மேற் றொத்து மிளிர்வனபோற் றூண்டு விளக்கேய்ப்ப எத்திசையும் வானவர்கள் கோயில் சாளரபாணி பூந்துருத்தி நம்பி காடநம்பி திருவிசைப்பா", "b": 4}, {"n": 20, "d": "9.020", "t": "மின்னார் உருவம் மேல்வி ளங்க", "h": "thirumurai_9_020.html", "v": "கோயில்", "g": "ம - வே", "k": "மின்னார் உருவம் மேல்வி ளங்க மின்னார் உருவம் மேல்வி ளங்க வெண்கொடி மாளிகைசூழப் பொன்னார் குன்றம் ஒன்று வந்து கோயில் பஞ்சமம் கண்டராதித்தர் திருவிசைப்பா", "b": 5}, {"n": 21, "d": "9.021", "t": "துச்சான செய்திடினும் பொறுப்பரன்றே ஆள்", "h": "thirumurai_9_021.html", "v": "கோயில்", "g": "ச - தோ", "k": "துச்சான செய்திடினும் பொறுப்பரன்றே ஆள் துச்சான செய்திடினும் பொறுப்பரன்றே ஆள் உகப்பார் கைச்சாலும் சிறுகதலி இலைவேம்புங் கறிகொள்வார் எச்சார்வும் கோயில் புறநீர்மை வேணாட்டடிகள் திருவிசைப்பா", "b": 6}, {"n": 22, "d": "9.022", "t": "மையல் மாதொரு கூறன் மால்விடை", "h": "thirumurai_9_022.html", "v": "கோயில்", "g": "ம - வே", "k": "மையல் மாதொரு கூறன் மால்விடை மையல் மாதொரு கூறன் மால்விடை யேறி மான்மறி யேந்தி யதடங் கையன் கார்புரை கோயில் பஞ்சமம் திருவாலியமுதனார் திருவிசைப்பா", "b": 7}, {"n": 23, "d": "9.023", "t": "பவளமால் வரையைப் பனிபடர்ந் தனையதோர்", "h": "thirumurai_9_023.html", "v": "கோயில்", "g": "ந - போ", "k": "பவளமால் வரையைப் பனிபடர்ந் தனையதோர் பவளமால் வரையைப் பனிபடர்ந் தனையதோர் படரொளி தருதிரு நீறும் குவளை மாமலர்க் கண்ணியும் கோயில் நட்டராகம் திருவாலியமுதனார் திருவிசைப்பா", "b": 7}, {"n": 24, "d": "9.024", "t": "அல்லாய்ப் பகலாய் அருவாய் உருவாய்", "h": "thirumurai_9_024.html", "v": "கோயில்", "g": "அ - ஓ", "k": "அல்லாய்ப் பகலாய் அருவாய் உருவாய் அல்லாய்ப் பகலாய் அருவாய் உருவாய் ஆரா அமுதமாய்க் கல்லால் நிழலாய் கயிலை மலையாய் கோயில் இந்தளம் திருவாலியமுதனார் திருவிசைப்பா", "b": 7}, {"n": 25, "d": "9.025", "t": "கோல மலர்நெடுங்கட் கொவ்வை வாய்க்கொடி", "h": "thirumurai_9_025.html", "v": "கோயில்", "g": "க - கோ", "k": "கோல மலர்நெடுங்கட் கொவ்வை வாய்க்கொடி கோல மலர்நெடுங்கட் கொவ்வை வாய்க்கொடி யேரிடையீர் பாலினை யின்னமுதைப் பர மாய பரஞ்சுடரைச் கோயில் பஞ்சமம் திருவாலியமுதனார் திருவிசைப்பா", "b": 7}, {"n": 26, "d": "9.026", "t": "வாரணி நறுமலர் வண்டு கெண்டு", "h": "thirumurai_9_026.html", "v": "கோயில்", "g": "ம - வே", "k": "வாரணி நறுமலர் வண்டு கெண்டு வாரணி நறுமலர் வண்டு கெண்டு பஞ்சமம் செண்பக மாலை மாலை வாரணி வனமுலை கோயில் பஞ்சமம் புருடோத்தம நம்பி திருவிசைப்பா", "b": 8}, {"n": 27, "d": "9.027", "t": "வானவர்கள் வேண்ட வளர்நஞ்சை உண்டார்தாம்", "h": "thirumurai_9_027.html", "v": "கோயில்", "g": "ம - வே", "k": "வானவர்கள் வேண்ட வளர்நஞ்சை உண்டார்தாம் வானவர்கள் வேண்ட வளர்நஞ்சை உண்டார்தாம் ஊனமிலா என்கை ஒளிவளைகள் கொள்வாரோ தேனல்வரி வண்டறையுந் கோயில் பஞ்சமம் புருடோத்தம நம்பி திருவிசைப்பா", "b": 8}, {"n": 28, "d": "9.028", "t": "சேலு லாம்வயல் தில்லையு ளீர்உமைச்", "h": "thirumurai_9_028.html", "v": "கோயில்", "g": "ச - தோ", "k": "சேலு லாம்வயல் தில்லையு ளீர்உமைச் சேலு லாம்வயல் தில்லையு ளீர்உமைச் சால நாள் அயற் சார்வதி னால்இவள் வேலை கோயில் பஞ்சமம் சேதிராயர் திருவிசைப்பா", "b": 9}, {"n": 29, "d": "9.029", "t": "திருப்பல்லாண்டு — மன்னுக தில்லை வளர்கநம் பத்தர்கள்", "h": "thirumurai_9_029.html", "v": "கோயில்", "g": "ச - தோ", "k": "மன்னுக தில்லை வளர்கநம் பத்தர்கள் மன்னுக தில்லை வளர்கநம் பத்தர்கள் வஞ்சகர் போயகலப் பொன்னின்செய் மண்டபத் துள்ளே புகுந்து கோயில் பஞ்சமம் சேந்தனார் திருப்பல்லாண்டு", "b": 2}];
+
+var BOOKS = [{"b": 1, "label": "திருமாளிகைத் தேவர்", "author": "திருவிசைப்பா"}, {"b": 2, "label": "சேந்தனார்", "author": "திருவிசைப்பா · திருப்பல்லாண்டு"}, {"b": 3, "label": "கருவூர்த் தேவர்", "author": "திருவிசைப்பா"}, {"b": 4, "label": "பூந்துருத்தி நம்பி காடநம்பி", "author": "திருவிசைப்பா"}, {"b": 5, "label": "கண்டராதித்தர்", "author": "திருவிசைப்பா"}, {"b": 6, "label": "வேணாட்டடிகள்", "author": "திருவிசைப்பா"}, {"b": 7, "label": "திருவாலியமுதனார்", "author": "திருவிசைப்பா"}, {"b": 8, "label": "புருடோத்தம நம்பி", "author": "திருவிசைப்பா"}, {"b": 9, "label": "சேதிராயர்", "author": "திருவிசைப்பா"}];
+var LETTERS = ["அ - ஓ", "க - கோ", "ச - தோ", "ந - போ", "ம - வே"];
+var UNIT = "பதிகம்";
+var SHOW_VENUE = true;
+var VENUE_LABEL = "ஆலயம்";
+var VENUE_UNIT = "ஆலயங்கள்";
+var STORE_KEY = "tv9View";
+
+
+const TA_CONSONANTS = {
+  "க": "ka", "ங": "nga", "ச": "sa", "ஜ": "ja", "ஞ": "nya",
+  "ட": "ta", "ண": "na", "த": "tha", "ந": "na", "ன": "na",
+  "ப": "pa", "ம": "ma", "ய": "ya", "ர": "ra", "ற": "ra",
+  "ல": "la", "ள": "la", "ழ": "zha", "வ": "va",
+  "ஶ": "sha", "ஷ": "sha", "ஸ": "sa", "ஹ": "ha"
+};
+const TA_INDEP_VOWELS = {
+  "அ": "a", "ஆ": "aa", "இ": "i", "ஈ": "ii",
+  "உ": "u", "ஊ": "uu", "எ": "e", "ஏ": "ee", "ஐ": "ai",
+  "ஒ": "o", "ஓ": "oo", "ஔ": "au", "ஃ": "h"
+};
+const TA_VOWEL_SIGNS = {
+  "ா": "aa", "ி": "i", "ீ": "ii", "ு": "u", "ூ": "uu",
+  "ெ": "e", "ே": "ee", "ை": "ai", "ொ": "o", "ோ": "oo", "ௌ": "au"
+};
+const TA_PULLI = "்";
+
+function transliterateTamil(str) {
+  let out = "";
+  const n = str.length;
+  let i = 0;
+  while (i < n) {
+    const ch = str[i];
+    const base = TA_CONSONANTS[ch];
+    if (base) {
+      const cons = base.slice(0, -1);
+      const next = str[i + 1];
+      if (next === TA_PULLI) { out += cons; i += 2; continue; }
+      if (next !== undefined && TA_VOWEL_SIGNS[next]) {
+        out += cons + TA_VOWEL_SIGNS[next]; i += 2; continue;
+      }
+      out += base; i += 1; continue;
+    }
+    if (TA_INDEP_VOWELS[ch]) { out += TA_INDEP_VOWELS[ch]; i += 1; continue; }
+    if (TA_VOWEL_SIGNS[ch] || ch === TA_PULLI) { i += 1; continue; }
+    out += ch.toLowerCase(); i += 1;
+  }
+  return out;
+}
+
+const PH_DIGRAPHS = [
+  ["ksh", "ks"], ["bh", "p"], ["ph", "p"], ["dh", "t"], ["th", "t"],
+  ["gh", "k"], ["kh", "k"], ["ch", "s"], ["sh", "s"], ["zh", "l"],
+  ["ny", "n"], ["ae", "e"], ["ou", "au"]
+];
+const PH_SINGLES = {
+  b: "p", d: "t", g: "k", c: "s", j: "s", z: "l", w: "v", q: "k", x: "k", f: "p"
+};
+
+function foldPhonetic(str) {
+  let s = str.toLowerCase();
+  s = s.normalize("NFD").replace(/[̀-ͯ]/g, "");
+  s = s.replace(/[^a-z0-9]/g, "");
+  for (let i = 0; i < PH_DIGRAPHS.length; i++) {
+    s = s.split(PH_DIGRAPHS[i][0]).join(PH_DIGRAPHS[i][1]);
+  }
+  s = s.replace(/[a-z]/g, (c) => PH_SINGLES[c] || c);
+  s = s.replace(/(.)\1+/g, "$1");
+  s = s.replace(/tr/g, "r");
+  s = s.replace(/y$/, "i");
+  s = s.replace(/(.)\1+/g, "$1");
+  return s;
+}
+
+function loosenVowels(folded) {
+  return folded.replace(/o/g, "u").replace(/(.)\1+/g, "$1");
+}
+
+function phoneticKey(str) {
+  return foldPhonetic(transliterateTamil(str));
+}
+
+
+// ---------------------------------------------------------------- state
+var view = { kind: 'all', value: null };
+
+var input = document.getElementById('searchInput');
+var clearBtn = document.getElementById('clearSearch');
+var listEl = document.getElementById('list');
+var countEl = document.getElementById('count');
+var emptyEl = document.getElementById('empty');
+var letterWrap = document.getElementById('letterChips');
+
+function chip(label, onClick, isOn) {
+  var b = document.createElement('button');
+  b.className = 'chip' + (isOn ? ' on' : '');
+  b.textContent = label;
+  b.onclick = onClick;
+  return b;
+}
+
+function buildChips() {
+  letterWrap.innerHTML = '';
+  var lang = RS.getLang();
+  // "All" in alphabetical order, at the head of the letter row
+  var firstL = LETTERS[0].split(' - ')[0];
+  var lastL = LETTERS[LETTERS.length - 1].split(' - ').pop();
+  letterWrap.appendChild(allChip(RS.t('all') + ' · ' +
+      RS.convertName(firstL + ' - ' + lastL, lang).replace(' - ', lang === 'en' ? ' – ' : ' - '),
+    function() { setView('alpha', null); }, view.kind === 'alpha'));
+  // Every song in number order (1 - last), next to the alphabetical "All"
+  letterWrap.appendChild(allChip(firstNum() + ' – ' + lastNum(),
+    function() { setView('all', null); }, view.kind === 'all'));
+  // One chip per thirumurai, in order, only for books that have pathigams.
+  BOOKS.forEach(function(bk) {
+    if (!countIn(bk.b)) return;
+    letterWrap.appendChild(chip(bk.label, function() { setView('book', bk.b); },
+      view.kind === 'book' && view.value === bk.b));
+  });
+  var rowSplit = letterWrap.children.length;
+  LETTERS.forEach(function(name) {
+    letterWrap.appendChild(chip(name, function() { setView('letter', name); },
+      view.kind === 'letter' && view.value === name));
+  });
+  if (SHOW_VENUE) {
+    letterWrap.appendChild(chip(VENUE_LABEL, function() { setView('venue', null); },
+      view.kind === 'venue'));
+  }
+  RS.groupChips(letterWrap, rowSplit);
+  RS.translitTree(letterWrap);
+}
+
+function allChip(label, onClick, isOn) {
+  var b = chip(label, onClick, isOn);
+  b.setAttribute('data-rs-skip', '');   // label is already in the chosen script
+  return b;
+}
+
+function countIn(b) {
+  var n = 0;
+  for (var i = 0; i < SONGS.length; i++) if (SONGS[i].b === b) n++;
+  return n;
+}
+
+function bookOf(b) {
+  for (var i = 0; i < BOOKS.length; i++) if (BOOKS[i].b === b) return BOOKS[i];
+  return null;
+}
+
+function firstNum() {
+  for (var i = 0; i < SONGS.length; i++) if (SONGS[i].n) return SONGS[i].n;
+  return 1;
+}
+function lastNum() {
+  for (var i = SONGS.length - 1; i >= 0; i--) if (SONGS[i].n) return SONGS[i].n;
+  return SONGS.length;
+}
+
+// Sort by the title as it is shown, using that script's alphabet:
+// Tamil order for Tamil, Devanagari order for Devanagari, A-Z for English.
+var COLLATE_LOCALE = { ta: 'ta', dev: 'sa', en: 'en' };
+var sortKeyCache = {};
+function sortAlpha(rows) {
+  var lang = RS.getLang();
+  var cache = sortKeyCache[lang] || (sortKeyCache[lang] = {});
+  var coll;
+  try {
+    coll = new Intl.Collator(COLLATE_LOCALE[lang] || lang, { sensitivity: 'base', numeric: true });
+  } catch (e) {
+    coll = { compare: function(a, b) { return a < b ? -1 : a > b ? 1 : 0; } };
+  }
+  function key(s) {
+    var k = s.h + '|' + s.t;
+    if (!(k in cache)) {
+      var shown = lang === 'ta' ? s.t : RS.convertName(s.t, lang);
+      cache[k] = shown.replace(/^[\s.\-–—'"(]+/, '');
+    }
+    return cache[k];
+  }
+  return rows.slice().sort(function(a, b) {
+    return coll.compare(key(a), key(b)) || ((a.n || 0) - (b.n || 0));
+  });
+}
+
+function setView(kind, value) {
+  view = { kind: kind, value: value };
+  input.value = '';
+  clearBtn.style.display = 'none';
+  buildChips();
+  draw();
+  window.scrollTo(0, 0);
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(view)); } catch (e) {}
+}
+
+// ---------------------------------------------------------------- rendering
+function rowFor(s, withVenue) {
+  var li = document.createElement('li');
+  var a = document.createElement('a');
+  a.href = s.h;
+  var num = document.createElement('span');
+  num.className = 'num';
+  num.textContent = s.d ? s.d : (s.n ? s.n : '');
+  var ttl = document.createElement('span');
+  ttl.className = 'ttl';
+  ttl.textContent = s.t;
+  if (withVenue && s.v) {
+    var v = document.createElement('span');
+    v.className = 'venue';
+    v.textContent = s.v;
+    ttl.appendChild(v);
+  }
+  a.appendChild(num);
+  a.appendChild(ttl);
+  li.appendChild(a);
+  if (RS.fav) RS.fav.decorate(li, s.h, s.v || s.t, s.d ? s.d : s.n);
+  return li;
+}
+
+function draw(subset) {
+  var rows = subset;
+  var withVenue = SHOW_VENUE && view.kind !== 'venue';
+  listEl.innerHTML = '';
+  if (!rows) {
+    if (view.kind === 'all') {
+      // unnumbered songs go after the numbered ones
+      rows = SONGS.slice().sort(function(a, b) {
+        return (a.n || Infinity) - (b.n || Infinity) || (a.n ? 0 : a.t.localeCompare(b.t, 'ta'));
+      });
+    } else if (view.kind === 'alpha') {
+      rows = sortAlpha(SONGS);
+    } else if (view.kind === 'book') {
+      rows = SONGS.filter(function(s) { return s.b === view.value; })
+                  .sort(function(a, b) { return (a.n || 0) - (b.n || 0); });
+    } else if (view.kind === 'letter') {
+      rows = sortAlpha(SONGS.filter(function(s) { return s.g === view.value; }));
+    } else {
+      return drawVenues();
+    }
+  }
+  var frag = document.createDocumentFragment();
+  rows.forEach(function(s) { frag.appendChild(rowFor(s, withVenue)); });
+  RS.fill(listEl, frag);
+  // In a thirumurai view, name the book and its author alongside the count.
+  var bk = view.kind === 'book' ? bookOf(view.value) : null;
+  countEl.textContent = bk
+    ? bk.author + ' · ' + rows.length + ' ' + UNIT
+    : rows.length + ' ' + UNIT;
+  RS.translitTree(countEl);
+  RS.translitTree(emptyEl);
+  emptyEl.style.display = rows.length ? 'none' : 'block';
+}
+
+function drawVenues() {
+  var byVenue = {};
+  var order = [];
+  SONGS.forEach(function(s) {
+    var v = s.v || s.t;
+    if (!byVenue[v]) { byVenue[v] = []; order.push(v); }
+    byVenue[v].push(s);
+  });
+  order.sort(function(a, b) { return a.localeCompare(b, 'ta'); });
+  var frag = document.createDocumentFragment();
+  order.forEach(function(v) {
+    var head = document.createElement('li');
+    head.className = 'vhead';
+    head.textContent = v + ' (' + byVenue[v].length + ')';
+    frag.appendChild(head);
+    byVenue[v].forEach(function(s) { frag.appendChild(rowFor(s, false)); });
+  });
+  RS.fill(listEl, frag);
+  countEl.textContent = order.length + ' ' + VENUE_UNIT + ' / ' + SONGS.length + ' ' + UNIT;
+  RS.translitTree(countEl);
+  RS.translitTree(emptyEl);
+  emptyEl.style.display = order.length ? 'none' : 'block';
+}
+
+// ---------------------------------------------------------------- search
+function doSearch() {
+  var raw = input.value.trim();
+  if (!raw) {
+    clearBtn.style.display = 'none';
+    buildChips();
+    draw();
+    return;
+  }
+  clearBtn.style.display = 'inline-block';
+  var qLower = raw.toLowerCase();
+  readyKeys();
+  var qNorm = phoneticKey(raw);
+  var qLoose = loosenVowels(qNorm);
+  var lang = RS.getLang();
+  var matches = SONGS.filter(function(s) {
+    if (s.t.toLowerCase().indexOf(qLower) !== -1) return true;
+    if (RS.convertName(s.t, lang).toLowerCase().indexOf(qLower) !== -1) return true;
+    if (s.v && s.v.toLowerCase().indexOf(qLower) !== -1) return true;
+    if (s.d && s.d.indexOf(raw) !== -1) return true;
+    if (String(s.n) === raw) return true;
+    if (qNorm.length >= 2 && s.k.indexOf(qNorm) !== -1) return true;
+    if (qLoose.length >= 3 && loosenVowels(s.k).indexOf(qLoose) !== -1) return true;
+    return false;
+  });
+  draw(matches);
+}
+
+function clearSearch() {
+  input.value = '';
+  doSearch();
+  input.focus();
+}
+
+input.addEventListener('input', doSearch);
+
+// ---------------------------------------------------------------- start
+var keysReady = false;
+function readyKeys() {
+  if (keysReady) return;
+  keysReady = true;
+  SONGS.forEach(function(s) { s.k = phoneticKey(s.k || s.t); });
+}
+
+(function() {
+  try {
+    var saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
+    if (saved && saved.kind) view = saved;
+  } catch (e) {}
+  if (view.kind === 'range') view = { kind: 'alpha', value: null };
+  if (view.kind === 'book' && !countIn(view.value)) view = { kind: 'alpha', value: null };
+  if (view.kind === 'venue' && !SHOW_VENUE) view = { kind: 'alpha', value: null };
+  buildChips();
+  draw();
+})();
+RS.mount({ picker: '.header', onChange: function () {
+  buildChips();
+  RS.apply();
+  if (input.value.trim()) doSearch(); else draw();
+}});
+</script>
+</body>
+</html>

@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<style id="rsHold">html.rs-hold body{visibility:hidden}</style><script>document.documentElement.classList.add("rs-hold");setTimeout(function(){document.documentElement.classList.remove("rs-hold")},2500)</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>வேதம்</title>
+<style>
+  * { -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background-image: radial-gradient( ellipse farthest-corner at 4px 4px , #D1AA49, #D1AA49 50%, #dbbf79 50%);
+    background-size: 4px 4px;
+    font-family: 'Noto Sans Tamil', 'Tiro Tamil', sans-serif;
+    color: #8B0000;
+    padding-bottom: 28px;
+    box-sizing: border-box;
+    overflow-x: hidden;
+  }
+  .header {
+    background-color: #8B0000; color: #dbbf79;
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  }
+  .header h1 { margin: 0; flex: 1; font-weight: 600; font-size: clamp(15px, 4.6vw, 22px); line-height: 1.08; }
+  .home-link {
+    flex: 0 0 auto; display: flex; align-items: center; justify-content: center;
+    width: 38px; height: 38px; border-radius: 50%; background: #dbbf79;
+    text-decoration: none; font-size: 19px;
+  }
+  .search-wrap { padding: 14px 14px 6px; }
+  .search-box {
+    display: flex; align-items: center;
+    background: #fffaf0; border: 2px solid #8B0000;
+    border-radius: 999px; padding: 2px 6px 2px 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.15) inset;
+  }
+  .search-box svg { flex: 0 0 auto; width: 18px; height: 18px; opacity: 0.7; }
+  #searchInput {
+    flex: 1; border: none; outline: none; background: transparent;
+    font-size: 16px; padding: 10px 8px; color: #5a1a1a; font-family: inherit; min-width: 0;
+  }
+  #searchInput::placeholder { color: #b08a5a; }
+  #clearSearch {
+    display: none; border: none; background: #8B0000; color: #dbbf79;
+    width: 26px; height: 26px; border-radius: 50%;
+    font-size: 15px; line-height: 1; cursor: pointer; flex: 0 0 auto;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 5px; padding: 9px 12px 0; }
+  .chip {
+    display: inline-block; background: #fffaf0; border: 1.5px solid #8B0000;
+    border-radius: 999px; color: #8B0000; font-size: 13px; line-height: 1.15;
+    padding: 5px 11px; cursor: pointer; font-family: inherit; white-space: nowrap;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.10);
+  }
+  .chip:active { transform: scale(0.97); }
+  .chip.on { background: #8B0000; border-color: #8B0000; color: #dbbf79; font-weight: 700; }
+  .count { padding: 10px 16px 0; font-size: 13px; color: #6b3a1a; }
+  #list { list-style: none; margin: 0; padding: 4px 14px 0; }
+  #list li { border-bottom: 1px solid rgba(139,0,0,0.15); }
+  #list a {
+    display: block; padding: 11px 4px; text-decoration: none; color: #8B0000; font-size: 1.05em;
+  }
+  #list a:active { background: rgba(139,0,0,0.06); }
+  .deva {
+    display: block; font-family: 'Noto Sans Devanagari', 'Noto Serif Devanagari', serif;
+    line-height: 1.5;
+  }
+  .ta { display: block; font-size: 0.82em; color: #6b3a1a; margin-top: 1px; }
+  .src { display: block; font-size: 0.68em; color: #a06a2f; margin-top: 2px;
+          font-family: 'Noto Sans Devanagari', serif; }
+  li.vhead {
+    border-bottom: 1px solid rgba(139,0,0,0.3);
+    padding: 16px 4px 5px; margin-top: 6px;
+    font-size: 1.12em; font-weight: 700; color: #8B0000;
+    font-family: 'Noto Sans Devanagari', 'Noto Sans Tamil', serif;
+  }
+  li.vhead .vta { font-size: 0.74em; font-weight: 400; color: #a06a2f; }
+  li.vnote {
+    border: none; padding: 4px 4px 2px;
+    font-size: 0.76em; color: #6b3a1a; line-height: 1.45;
+  }
+  #empty { display: none; padding: 18px 6px; color: #6b3a1a; }
+  .foot { padding: 20px 18px 4px; font-size: 0.72em; color: #6b3a1a; line-height: 1.6; }
+</style>
+<style id="rs-compact">
+  /* compact, always-visible header + search */
+  .header { position: sticky; top: 0; z-index: 30; padding: 4px 10px; gap: 8px; }
+  .header h1 { font-size: clamp(14px, 4.2vw, 18px); }
+  .menu-btn { width: 32px; height: 32px; gap: 4px; }
+  .menu-btn span { width: 20px; height: 2.5px; }
+  .home-link { width: 30px; height: 30px; font-size: 16px; }
+  .header .rs-lang { font-size: 12px; padding: 3px 22px 3px 10px; background-position: right 8px center; }
+  .search-wrap {
+    position: sticky; top: var(--rs-hdr-h, 38px); z-index: 29;
+    padding: 5px 10px 5px;
+    background-color: #dbbf79;
+    background-image: radial-gradient(ellipse farthest-corner at 4px 4px, #D1AA49, #D1AA49 50%, #dbbf79 50%);
+    background-size: 4px 4px;
+    box-shadow: 0 2px 3px rgba(0,0,0,0.08);
+  }
+  .search-box { padding: 0 4px 0 12px; border-width: 1.5px; }
+  .search-box svg { width: 15px; height: 15px; }
+  #searchInput { padding: 6px 6px; font-size: 15px; }
+  #clearSearch { width: 22px; height: 22px; font-size: 13px; }
+</style>
+<script>
+  (function () {
+    // The search bar sticks just under the header, so it needs the header's
+    // exact height. That height changes after load (script switch, the
+    // picker being added, fonts arriving, a title wrapping), so watch the
+    // header itself rather than measuring once. Use the fractional height:
+    // a rounded-down value let the search bar slide a little under it.
+    var watched = null;
+    function setH() {
+      var h = document.querySelector('.header');
+      if (!h) return;
+      var px = Math.ceil(h.getBoundingClientRect().height * 100) / 100;
+      document.documentElement.style.setProperty('--rs-hdr-h', px + 'px');
+      if (!watched && window.ResizeObserver) {
+        watched = new ResizeObserver(setH);
+        watched.observe(h);
+      }
+    }
+    window.addEventListener('load', setH);
+    window.addEventListener('resize', setH);
+    document.addEventListener('DOMContentLoaded', setH);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(setH);
+  })();
+</script>
+</head>
+<body>
+
+  <div class="header">
+    <h1 data-rs-ui="vedaTitle">வேதம் — ஸ்லோகத் தொகுப்பு</h1>
+    <a class="home-link" href="home.html" aria-label="முகப்பு">&#127968;</a>
+  </div>
+
+  <div class="search-wrap">
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#8B0000" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input id="searchInput" data-rs-ui="vedaSearch" type="text" placeholder="சூக்தம் தேட..." autocomplete="off">
+      <button id="clearSearch" onclick="clearSearch()">&times;</button>
+    </div>
+  </div>
+
+  <div class="chips" id="vedaChips"></div>
+  <div class="count" id="count"></div>
+  <ul id="list"></ul>
+  <div id="empty" data-rs-ui="vedaNone">பொருந்தும் சூக்தம் இல்லை</div>
+  <div class="foot">
+    தேவநாகரி எழுத்தில், உதாத்த–அனுதாத்த ஸ்வர அடையாளங்களுடன்.<br>
+    மூலம்: sanskritdocuments.org
+  </div>
+
+<script src="translit.js"></script>
+<script src="names.js"></script>
+<script src="langswitch.js"></script>
+<script src="navbar.js"></script>
+<script src="favorites.js"></script>
+<script src="lists.js"></script>
+<script>
+var VEDAS = [{"k": "rig", "d": "ऋग्वेदः", "ta": "ரிக் வேதம்"}, {"k": "yajur", "d": "यजुर्वेदः", "ta": "யஜுர் வேதம்"}, {"k": "sama", "d": "सामवेदः", "ta": "சாம வேதம்"}, {"k": "atharva", "d": "अथर्ववेदः", "ta": "அதர்வண வேதம்"}];
+var TEXTS = [{"v": "rig", "h": "veda_rv_agni_suktam.html", "d": "अग्निसूक्तम्", "t": "அக்னி சூக்தம்", "s": "ऋग्वेदसंहिता १.१", "r": "agni suktam agnisuktam"}, {"v": "rig", "h": "veda_rv_purusha_suktam.html", "d": "पुरुषसूक्तम्", "t": "புருஷ சூக்தம்", "s": "ऋग्वेदसंहिता १०.९० — सोत्तरनारायणम्", "r": "purusha suktam purushasuktam narayana uttara"}, {"v": "rig", "h": "veda_rv_sri_suktam.html", "d": "श्रीसूक्तम्", "t": "ஸ்ரீ சூக்தம்", "s": "ऋग्वेदखिलम् — सस्वरम्", "r": "sri suktam srisuktam lakshmi mahalakshmi"}, {"v": "rig", "h": "veda_rv_devi_suktam.html", "d": "देवीसूक्तम्", "t": "தேவீ சூக்தம்", "s": "ऋग्वेदसंहिता १०.१२५ — आम्भृणी वाक्", "r": "devi suktam devisuktam ambhrini vak"}, {"v": "rig", "h": "veda_rv_nasadiya_suktam.html", "d": "नासदीयसूक्तम्", "t": "நாஸதீய சூக்தம்", "s": "ऋग्वेदसंहिता १०.१२९ — सृष्टिसूक्तम्", "r": "nasadiya suktam srishti creation"}, {"v": "rig", "h": "veda_rv_manyu_suktam.html", "d": "मन्युसूक्तम्", "t": "மன்யு சூக்தம்", "s": "ऋग्वेदसंहिता १०.८३–८४", "r": "manyu suktam manyusuktam"}, {"v": "rig", "h": "veda_rv_bhagya_suktam.html", "d": "भाग्यसूक्तम्", "t": "பாக்ய சூக்தம்", "s": "ऋग्वेदसंहिता ७.४१", "r": "bhagya suktam bhagyasuktam bhaga"}, {"v": "rig", "h": "veda_rv_shanti_mantrah.html", "d": "शान्तिमन्त्राः", "t": "சாந்தி மந்திரங்கள்", "s": "ऋग्वेदसंहिता १.९० — ऐतरेयोपनिषच्च", "r": "shanti mantra shantipatha rigveda aitareya"}, {"v": "yajur", "h": "veda_yv_rudra_prashnah.html", "d": "श्रीरुद्रप्रश्नः (नमकम्)", "t": "ஸ்ரீ ருத்ரம் — நமகம்", "s": "कृष्णयजुर्वेदीय तैत्तिरीयसंहिता ४.५", "r": "sri rudram namakam rudra prashna shiva"}, {"v": "yajur", "h": "veda_yv_chamaka_prashnah.html", "d": "चमकप्रश्नः", "t": "சமகம்", "s": "कृष्णयजुर्वेदीय तैत्तिरीयसंहिता ४.७", "r": "chamakam chamaka prashna"}, {"v": "yajur", "h": "veda_yv_narayana_suktam.html", "d": "नारायणसूक्तम्", "t": "நாராயண சூக்தம்", "s": "तैत्तिरीयारण्यकम् १०.१३", "r": "narayana suktam narayanasuktam vishnu"}, {"v": "yajur", "h": "veda_yv_durga_suktam.html", "d": "दुर्गासूक्तम्", "t": "துர்கா சூக்தம்", "s": "तैत्तिरीयारण्यकम् ४.१०.२", "r": "durga suktam durgasuktam"}, {"v": "yajur", "h": "veda_yv_medha_suktam.html", "d": "मेधासूक्तम्", "t": "மேதா சூக்தம்", "s": "तैत्तिरीयारण्यकम् ४.१०.४१–४४", "r": "medha suktam medhasuktam saraswati"}, {"v": "yajur", "h": "veda_yv_mantra_pushpam.html", "d": "मन्त्रपुष्पम्", "t": "மந்திர புஷ்பம்", "s": "तैत्तिरीयारण्यकम् — अरुणप्रश्नः ७७–८४", "r": "mantra pushpam mantrapushpam kubera"}, {"v": "yajur", "h": "veda_yv_bhu_suktam.html", "d": "भूसूक्तम्", "t": "பூ சூக்தம்", "s": "तैत्तिरीयसंहिता १.५.३ — सपरिशिष्टम्", "r": "bhu suktam bhusuktam bhoo bhumi prithvi"}, {"v": "yajur", "h": "veda_yv_nila_suktam.html", "d": "नीलासूक्तम्", "t": "நீளா சூக்தம்", "s": "तैत्तिरीयसंहिता ४.४.१२", "r": "nila suktam neela niladevi"}, {"v": "yajur", "h": "veda_yv_ayushya_suktam.html", "d": "आयुष्यसूक्तम्", "t": "ஆயுஷ்ய சூக்தம்", "s": "सम्प्रदायपाठः — सस्वरम्", "r": "ayushya suktam ayush longevity"}, {"v": "yajur", "h": "veda_yv_pavamana_suktam.html", "d": "पवमानसूक्तम्", "t": "பவமான சூக்தம்", "s": "तैत्तिरीयसंहिता ५.६.१ · तैत्तिरीयब्राह्मणम् १.४.८", "r": "pavamana suktam punyahavachanam"}, {"v": "yajur", "h": "veda_yv_purusha_suktam.html", "d": "पुरुषसूक्तम् (शुक्लयजुर्वेदीयम्)", "t": "புருஷ சூக்தம் — சுக்ல யஜுர்", "s": "वाजसनेयिसंहिता ३१", "r": "purusha suktam shukla yajurveda vajasaneyi"}, {"v": "yajur", "h": "veda_yv_shanti_mantrah.html", "d": "शान्तिमन्त्राः", "t": "சாந்தி மந்திரங்கள்", "s": "कठ, तैत्तिरीय, ईशावास्य उपनिषदः", "r": "shanti mantra saha navavatu sham no mitrah purnamadah"}, {"v": "sama", "h": "veda_sv_adya_mantrah.html", "d": "चतुर्वेदाद्यमन्त्राः", "t": "நான்கு வேதங்களின் முதல் மந்திரங்கள்", "s": "चतुर्णां वेदानां प्रथमा मन्त्राः", "r": "chaturveda adya mantra first mantras four vedas"}, {"v": "sama", "h": "veda_sv_shanti_mantrah.html", "d": "शान्तिमन्त्रः", "t": "சாந்தி மந்திரம்", "s": "केनोपनिषत्, छान्दोग्योपनिषत्", "r": "shanti mantra apyayantu samaveda kena chandogya"}, {"v": "atharva", "h": "veda_av_ganapati_atharvashirsham.html", "d": "गणपत्यथर्वशीर्षम्", "t": "கணபதி அதர்வசீர்ஷம்", "s": "अथर्ववेदीयम् — सस्वरम्", "r": "ganapati atharvashirsha ganesha vinayaka"}, {"v": "atharva", "h": "veda_av_goshtha_suktam.html", "d": "गोष्ठसूक्तम्", "t": "கோஷ்ட சூக்தம்", "s": "अथर्ववेदसंहिता ३.१४", "r": "goshtha suktam go gau cow"}, {"v": "atharva", "h": "veda_av_shanti_mantrah.html", "d": "शान्तिमन्त्राः", "t": "சாந்தி மந்திரங்கள்", "s": "प्रश्न, मुण्डक, माण्डूक्य उपनिषदः", "r": "shanti mantra bhadram karnebhih atharvaveda"}];
+var NOTES = {"sama": "சாமவேதம் முக்கியமாக இசையாகப் (கானம்) பாடப்படுவது; தனியாக ஓதப்படும் பகுதிகள் மிகக் குறைவு. அதனால் இப்பிரிவு சிறியது."};
+
+var view = 'all';
+var input = document.getElementById('searchInput');
+var clearBtn = document.getElementById('clearSearch');
+var listEl = document.getElementById('list');
+var countEl = document.getElementById('count');
+var emptyEl = document.getElementById('empty');
+var chipWrap = document.getElementById('vedaChips');
+
+function chip(label, onClick, isOn) {
+  var b = document.createElement('button');
+  b.className = 'chip' + (isOn ? ' on' : '');
+  b.textContent = label;
+  b.onclick = onClick;
+  return b;
+}
+
+function buildChips() {
+  chipWrap.innerHTML = '';
+  chipWrap.appendChild(chip(RS.t('all'), function() { setView('all'); }, view === 'all'));
+  VEDAS.forEach(function(v) {
+    chipWrap.appendChild(chip(RS.convertName(v.ta, RS.getLang()), function() { setView(v.k); }, view === v.k));
+  });
+}
+
+function setView(k) {
+  view = k;
+  input.value = '';
+  clearBtn.style.display = 'none';
+  buildChips();
+  draw();
+  window.scrollTo(0, 0);
+  try { localStorage.setItem('vedaView', k); } catch (e) {}
+}
+
+function rowFor(t) {
+  var li = document.createElement('li');
+  var a = document.createElement('a');
+  a.href = t.h;
+  var d = document.createElement('span');
+  d.className = 'deva'; d.textContent = t.d;
+  var ta = document.createElement('span');
+  ta.className = 'ta'; ta.textContent = t.t;
+  var s = document.createElement('span');
+  s.className = 'src'; s.textContent = t.s;
+  a.appendChild(d); a.appendChild(ta); a.appendChild(s);
+  li.appendChild(a);
+  if (RS.fav) RS.fav.decorate(li, t.h, t.t);
+  return li;
+}
+
+function headFor(v, n) {
+  var li = document.createElement('li');
+  li.className = 'vhead';
+  li.textContent = v.d + '  ';
+  var sp = document.createElement('span');
+  sp.className = 'vta';
+  sp.textContent = v.ta + ' · ' + n;
+  li.appendChild(sp);
+  return li;
+}
+
+function noteFor(text) {
+  var li = document.createElement('li');
+  li.className = 'vnote';
+  li.textContent = text;
+  return li;
+}
+
+function render(rows, grouped) {
+  listEl.innerHTML = '';
+  var frag = document.createDocumentFragment();
+  if (grouped) {
+    VEDAS.forEach(function(v) {
+      var mine = rows.filter(function(t) { return t.v === v.k; });
+      if (!mine.length) return;
+      frag.appendChild(headFor(v, mine.length));
+      if (NOTES[v.k]) frag.appendChild(noteFor(NOTES[v.k]));
+      mine.forEach(function(t) { frag.appendChild(rowFor(t)); });
+    });
+  } else {
+    rows.forEach(function(t) { frag.appendChild(rowFor(t)); });
+  }
+  listEl.appendChild(frag);
+  RS.translitTree(listEl);
+  dedupeTitles(listEl);
+  countEl.textContent = rows.length + ' ' + RS.t('unit');
+  emptyEl.style.display = rows.length ? 'none' : 'block';
+}
+
+function dedupeTitles(root) {
+  root.querySelectorAll('a').forEach(function (a) {
+    var d = a.querySelector('.deva'), t = a.querySelector('.ta');
+    if (!d || !t) return;
+    // .ta sets display:block, which would beat the [hidden] attribute
+    var same = d.textContent.trim() === t.textContent.trim();
+    t.style.display = same ? 'none' : '';
+  });
+}
+
+function draw() {
+  if (view === 'all') return render(TEXTS, true);
+  var v = VEDAS.filter(function(x) { return x.k === view; })[0];
+  var rows = TEXTS.filter(function(t) { return t.v === view; });
+  listEl.innerHTML = '';
+  var frag = document.createDocumentFragment();
+  frag.appendChild(headFor(v, rows.length));
+  if (NOTES[v.k]) frag.appendChild(noteFor(NOTES[v.k]));
+  rows.forEach(function(t) { frag.appendChild(rowFor(t)); });
+  listEl.appendChild(frag);
+  RS.translitTree(listEl);
+  dedupeTitles(listEl);
+  countEl.textContent = rows.length + ' ' + RS.t('unit');
+  emptyEl.style.display = rows.length ? 'none' : 'block';
+}
+
+function doSearch() {
+  var q = input.value.trim().toLowerCase();
+  if (!q) { clearBtn.style.display = 'none'; buildChips(); draw(); return; }
+  clearBtn.style.display = 'inline-block';
+  var lang = RS.getLang();
+  var rows = TEXTS.filter(function(t) {
+    var hay = t.d + ' ' + t.t + ' ' + t.s + ' ' + t.r + ' ' +
+              RS.convertName(t.d, lang) + ' ' + RS.convertName(t.t, lang);
+    return hay.toLowerCase().indexOf(q) !== -1;
+  });
+  render(rows, true);
+}
+
+function clearSearch() {
+  input.value = '';
+  clearBtn.style.display = 'none';
+  draw();
+  input.focus();
+}
+
+input.addEventListener('input', doSearch);
+
+try {
+  var saved = localStorage.getItem('vedaView');
+  if (saved) view = saved;
+} catch (e) {}
+buildChips();
+draw();
+RS.mount({ picker: '.header', onChange: function () {
+  buildChips();
+  RS.apply();
+  if (input.value.trim()) doSearch(); else draw();
+}});
+</script>
+</body>
+</html>

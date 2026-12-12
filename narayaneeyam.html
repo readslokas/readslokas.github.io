@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="sa">
+<head>
+<meta charset="UTF-8">
+<style id="rsHold">html.rs-hold body{visibility:hidden}
+  .dh-tabs a { display: inline-flex; align-items: center; padding: 7px 14px; border: 1.5px solid #8B0000; border-radius: 999px; font-size: 14px; font-weight: 600; color: #8B0000; text-decoration: none; background: rgba(255,250,240,0.6); }
+  .dh-tabs a.on { background: #8B0000; color: #fffaf0; }
+  .dh-tabs { display: flex; flex-wrap: wrap; gap: 8px; padding: 2px 16px 10px; }
+  .dh-icons { display: flex; gap: 6px; overflow-x: auto; padding: 8px 16px 10px; scrollbar-width: none; }
+  .dh-icons::-webkit-scrollbar { display: none; }
+  .dh-icons a { flex: 1 0 76px; width: auto; display: flex; flex-direction: column; align-items: center; gap: 6px; text-decoration: none; color: #8B0000; font-size: 10px; font-weight: 600; line-height: 1.4; text-align: center; opacity: .8; overflow-wrap: normal; }
+  .dh-icons .tabthumb { display: block; width: 52px; height: 52px; border-radius: 50%; overflow: hidden; border: 2px solid #8B0000; background: #fffaf0; }
+  .dh-icons .tabthumb svg { display: block; width: 100%; height: 100%; }
+  .header .hd-deity { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
+  .header .dh-thumb { flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; overflow: hidden; border: 2px solid #dbbf79; background: #fffaf0; display: block; }
+  .header .dh-thumb svg { display: block; width: 100%; height: 100%; }
+  .header .dh-name { font-size: clamp(14px, 4.6vw, 18px); font-weight: 700; color: #dbbf79; line-height: 1.15; min-width: 0; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .header .rs-lang { padding: 5px 22px 5px 10px; flex: 0 0 auto; }
+  .hasdeity .header h1, .hasdeity .header .home-link, .hasdeity .rs-nav button:last-child { display: none; }
+  .hasdeity .rs-nav button { width: 38px; height: 38px; font-size: 24px; }
+  .hasdeity .header { padding-top: 5px; padding-bottom: 5px; }
+</style><script>document.documentElement.classList.add("rs-hold");setTimeout(function(){document.documentElement.classList.remove("rs-hold")},2500)</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>नारायणीयम्</title>
+<style>
+  * { -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background-image: radial-gradient( ellipse farthest-corner at 4px 4px , #D1AA49, #D1AA49 50%, #dbbf79 50%);
+    background-size: 4px 4px;
+    font-family: 'Noto Sans Tamil', 'Tiro Tamil', sans-serif;
+    color: #8B0000;
+    padding-bottom: 28px;
+    box-sizing: border-box;
+    overflow-x: hidden;
+  }
+
+  .header {
+    background-color: #8B0000;
+    color: #dbbf79;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  }
+  .header h1 {
+    margin: 0; flex: 1;
+    font-weight: 600;
+    font-size: clamp(15px, 4.6vw, 22px);
+    line-height: 1.08;
+  }
+  .home-link {
+    flex: 0 0 auto;
+    display: flex; align-items: center; justify-content: center;
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: #dbbf79;
+    text-decoration: none;
+    font-size: 19px;
+  }
+
+  .search-wrap { padding: 14px 14px 6px; }
+  .search-box {
+    position: relative; display: flex; align-items: center;
+    background: #fffaf0; border: 2px solid #8B0000;
+    border-radius: 999px; padding: 2px 6px 2px 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.15) inset;
+  }
+  .search-box svg { flex: 0 0 auto; width: 18px; height: 18px; opacity: 0.7; }
+  #searchInput {
+    flex: 1; border: none; outline: none; background: transparent;
+    font-size: 16px; padding: 10px 8px; color: #5a1a1a;
+    font-family: inherit; min-width: 0;
+  }
+  #searchInput::placeholder { color: #b08a5a; }
+  #clearSearch {
+    display: none; border: none; background: #8B0000; color: #dbbf79;
+    width: 26px; height: 26px; border-radius: 50%;
+    font-size: 15px; line-height: 1; cursor: pointer; flex: 0 0 auto;
+  }
+
+  .chips {
+    display: block;
+    padding: 7px 0 0;
+  }
+  .chiprow { display: flex; flex-wrap: nowrap; gap: 5px; overflow-x: auto; padding: 0 12px 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .chiprow::-webkit-scrollbar { display: none; }
+  .chiprow .chip { flex: 0 0 auto; white-space: nowrap; }
+  .chip {
+    display: inline-block;
+    background: #fffaf0;
+    border: 1.5px solid #8B0000;
+    border-radius: 999px;
+    color: #8B0000;
+    font-size: 12.5px;
+    line-height: 1.15;
+    padding: 4px 9px;
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.10);
+  }
+  .chip:active { transform: scale(0.97); }
+  .chip.on {
+    background: #8B0000;
+    border-color: #8B0000;
+    color: #dbbf79;
+    font-weight: 700;
+  }
+
+  .count {
+    padding: 10px 16px 0;
+    font-size: 13px;
+    color: #6b3a1a;
+  }
+
+  #list { list-style: none; margin: 0; padding: 4px 14px 0; }
+  #list li { border-bottom: 1px solid rgba(139,0,0,0.15); }
+  #list a {
+    display: flex; gap: 9px; align-items: baseline;
+    padding: 10px 4px; text-decoration: none; color: #8B0000;
+    font-size: 1.05em;
+  }
+  #list a:active { background: rgba(139,0,0,0.06); }
+  .num {
+    flex: 0 0 auto; min-width: 2.6em;
+    font-size: 0.8em; color: #a06a2f;
+  }
+  .ttl { flex: 1; line-height: 1.35; }
+  .venue { display: block; font-size: 0.72em; color: #a06a2f; margin-top: 2px; }
+  .vhead {
+    padding: 12px 4px 5px; margin-top: 4px;
+    font-size: 1.02em; font-weight: 700; color: #8B0000;
+    border-bottom: 1px solid rgba(139,0,0,0.28);
+  }
+  #empty { display: none; padding: 18px 6px; color: #6b3a1a; }
+
+  /* Narayaneeyam index: two-line rows (Sanskrit subject + English gist) */
+  #list a { align-items: flex-start; }
+  .ttl { display: block; }
+  .gist {
+    display: block; font-size: 0.72em; line-height: 1.3;
+    opacity: 0.72; margin-top: 2px; font-family: 'Noto Sans', sans-serif;
+  }
+  .vc { flex: 0 0 auto; margin-left: auto; padding-left: 8px; font-size: 0.72em; opacity: 0.6; }
+  .intro {
+    padding: 10px 16px 0; font-size: 13px; line-height: 1.5; color: #6b3a1a;
+  }
+
+</style>
+<style id="rs-compact">
+  /* compact, always-visible header + search */
+  .header { position: sticky; top: 0; z-index: 30; padding: 4px 10px; gap: 8px; }
+  .header h1 { font-size: clamp(14px, 4.2vw, 18px); }
+  .menu-btn { width: 32px; height: 32px; gap: 4px; }
+  .menu-btn span { width: 20px; height: 2.5px; }
+  .home-link { width: 30px; height: 30px; font-size: 16px; }
+  .header .rs-lang { font-size: 12px; padding: 3px 22px 3px 10px; background-position: right 8px center; }
+  .search-wrap {
+    position: sticky; top: var(--rs-hdr-h, 38px); z-index: 29;
+    padding: 5px 10px 5px;
+    background-color: #dbbf79;
+    background-image: radial-gradient(ellipse farthest-corner at 4px 4px, #D1AA49, #D1AA49 50%, #dbbf79 50%);
+    background-size: 4px 4px;
+    box-shadow: 0 2px 3px rgba(0,0,0,0.08);
+  }
+  .search-box { padding: 0 4px 0 12px; border-width: 1.5px; }
+  .search-box svg { width: 15px; height: 15px; }
+  #searchInput { padding: 6px 6px; font-size: 15px; }
+  #clearSearch { width: 22px; height: 22px; font-size: 13px; }
+</style>
+<script>
+  (function () {
+    // The search bar sticks just under the header, so it needs the header's
+    // exact height. That height changes after load (script switch, the
+    // picker being added, fonts arriving, a title wrapping), so watch the
+    // header itself rather than measuring once. Use the fractional height:
+    // a rounded-down value let the search bar slide a little under it.
+    var watched = null;
+    function setH() {
+      var h = document.querySelector('.header');
+      if (!h) return;
+      var px = Math.ceil(h.getBoundingClientRect().height * 100) / 100;
+      document.documentElement.style.setProperty('--rs-hdr-h', px + 'px');
+      if (!watched && window.ResizeObserver) {
+        watched = new ResizeObserver(setH);
+        watched.observe(h);
+      }
+    }
+    window.addEventListener('load', setH);
+    window.addEventListener('resize', setH);
+    document.addEventListener('DOMContentLoaded', setH);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(setH);
+  })();
+
+</script>
+</head>
+<body class="hasdeity" data-up="home.html#view-cat4">
+
+  <div class="header">
+    <span class="hd-deity"><span class="dh-thumb"><svg class="ic vis" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Maha Vishnu"><defs><radialGradient id="viBg" cx="50%" cy="34%" r="72%"><stop offset="0" stop-color="#FBEFC8"/><stop offset="1" stop-color="#D9B25A"/></radialGradient></defs><rect width="64" height="64" fill="url(#viBg)"/><g class="ic-spin"><circle cx="16" cy="18" r="9" fill="#E0A526" stroke="#8B0000" stroke-width="1.4"/><path d="M16 18L16 10" stroke="#8B0000" stroke-width="1.3" transform="rotate(0 16 18)"/><path d="M16 18L16 10" stroke="#8B0000" stroke-width="1.3" transform="rotate(30 16 18)"/><path d="M16 18L16 10" stroke="#8B0000" stroke-width="1.3" transform="rotate(60 16 18)"/><path d="M16 18L16 10" stroke="#8B0000" stroke-width="1.3" transform="rotate(90 16 18)"/><path d="M16 18L16 10" stroke="#8B0000" stroke-width="1.3" transform="rotate(120 16 18)"/><path d="M16 18L16 10" stroke="#8B0000" stroke-width="1.3" transform="rotate(150 16 18)"/><path d="M16 18L16 10" stroke="#8B0000" stroke-width="1.3" transform="rotate(180 16 18)"/><path d="M16 18L16 10" stroke="#8B0000" stroke-width="1.3" transform="rotate(210 16 18)"/><path d="M16 18L16 10" stroke="#8B0000" stroke-width="1.3" transform="rotate(240 16 18)"/><path d="M16 18L16 10" stroke="#8B0000" stroke-width="1.3" transform="rotate(270 16 18)"/><path d="M16 18L16 10" stroke="#8B0000" stroke-width="1.3" transform="rotate(300 16 18)"/><path d="M16 18L16 10" stroke="#8B0000" stroke-width="1.3" transform="rotate(330 16 18)"/><circle cx="16" cy="18" r="2.6" fill="#8B0000"/><circle cx="16" cy="18" r="9" fill="none" stroke="#FFD54A" stroke-width="1" stroke-dasharray="2 2"/></g><g class="ic-bob"><path d="M48 9c6 1 8 7 6 12-2 4-6 6-10 5l-2 3-3-2 1-4c-3-3-3-8 0-11 2-2 5-3 8-3z" fill="#FFFBF0" stroke="#8B0000" stroke-width="1.3"/><path d="M45 13c3 0 5 2 5 5" fill="none" stroke="#E0A526" stroke-width="1.3"/></g><path d="M22 34c0 12 4 20 10 24 6-4 10-12 10-24" fill="none" stroke="#FFFFFF" stroke-width="4.6" stroke-linecap="round"/><path d="M22 34c0 12 4 20 10 24 6-4 10-12 10-24" fill="none" stroke="#9A9A9A" stroke-width="1" stroke-linecap="round" opacity=".35"/><path d="M32 30c2 8 2 16 0 26-2-10-2-18 0-26z" fill="#E0301E" class="ic-glow"/></svg></span><span class="dh-name">மஹாவிஷ்ணு</span></span>
+    <h1>நாராயணீயம்</h1>
+    <a class="home-link" href="home.html" aria-label="முகப்பு">&#127968;</a>
+  </div>
+
+  <div class="search-wrap">
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#8B0000" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input id="searchInput" type="text" placeholder="தசகம் தேட..." autocomplete="off">
+      <button id="clearSearch" onclick="clearSearch()">&times;</button>
+    </div>
+  </div>
+
+  <div class="dh-wrap">
+    <div class="dh-icons"><a href="home.html#view-cat4" data-tab="catVenkatesa" data-key="rsTab_cat4"><span class="tabthumb"><svg class="ic vis" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sri Venkateswara"><defs><radialGradient id="vkBg" cx="50%" cy="34%" r="72%"><stop offset="0" stop-color="#FBEFC8"/><stop offset="1" stop-color="#D9B25A"/></radialGradient></defs><rect width="64" height="64" fill="url(#vkBg)"/><g class="ic-halo"><circle cx="32" cy="30" r="20" fill="#FFF3C4" opacity=".85"/></g><path d="M0 55L7 49L13 53L20 47L26 51L32 46L38 51L44 47L51 53L57 49L64 53V64H0z" fill="#2E6B3A"/><path d="M22 27L24.5 9.5C26 6.5 29 4.5 32 4.5S38 6.5 39.5 9.5L42 27z" fill="#E0A526" stroke="#8B0000" stroke-width="1.1" stroke-linejoin="round"/><path d="M23.4 17.5h17.2M22.6 23h18.8" stroke="#8B0000" stroke-width=".9"/><g class="ic-glow"><circle cx="32" cy="12.5" r="1.9" fill="#D7261E"/><circle cx="27.2" cy="20.3" r="1.3" fill="#1E8C7E"/><circle cx="32" cy="20.3" r="1.5" fill="#D7261E"/><circle cx="36.8" cy="20.3" r="1.3" fill="#1E8C7E"/></g><path d="M32 1.6l1.6 3.4h-3.2z" fill="#E0A526" stroke="#8B0000" stroke-width=".7"/><path d="M21 27h22c0 11-4 19-11 19S21 38 21 27z" fill="#1F3F7A" stroke="#0B2A5B" stroke-width="1"/><path d="M23 27.5v4.6c0 5.8 4 9.2 9 9.2s9-3.4 9-9.2v-4.6h-4.2v4.4c0 3.2-2 5-4.8 5s-4.8-1.8-4.8-5v-4.4z" fill="#FFFDF7" stroke="#8B0000" stroke-width=".8"/><path d="M30.9 27.5h2.2v9.2a1.1 1.1 0 0 1-2.2 0z" fill="#D7261E"/><path d="M29 43.2c1.8 1.1 4.2 1.1 6 0" stroke="#D7261E" stroke-width="1.2" fill="none" stroke-linecap="round"/><circle cx="20.2" cy="33.5" r="2" fill="#E0A526" stroke="#8B0000" stroke-width=".7"/><circle cx="43.8" cy="33.5" r="2" fill="#E0A526" stroke="#8B0000" stroke-width=".7"/><path d="M18 50c4 5 9 7 14 7s10-2 14-7" stroke="#F28C1E" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-dasharray="2.4 1.6"/></svg></span><span class="lbl">ஸ்ரீ வேங்கடேஶ்வரர்</span></a><a href="home.html#view-cat4" data-tab="catNarasimha" data-key="rsTab_cat4"><span class="tabthumb"><svg class="ic vis" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sri Lakshmi Narasimhar"><defs><radialGradient id="nrBg" cx="50%" cy="34%" r="72%"><stop offset="0" stop-color="#FBEFC8"/><stop offset="1" stop-color="#D9B25A"/></radialGradient></defs><rect width="64" height="64" fill="url(#nrBg)"/><circle cx="32" cy="35" r="27" fill="#FFF3C4" class="ic-halo"/><g class="ic-glow"><path d="M32.0 12.8Q33.9 9.4 39.5 9.5Q38.2 13.2 40.0 14.3Q43.0 11.8 48.2 13.9Q45.6 16.9 47.0 18.6Q50.7 17.3 54.7 21.2Q51.2 23.1 51.9 25.1Q55.8 25.3 58.2 30.3Q54.3 30.8 54.1 33.0Q57.7 34.5 58.1 40.1Q54.3 39.2 53.4 41.1Q56.2 43.8 54.5 49.2Q51.2 46.9 49.7 48.4Q51.3 52.0 47.9 56.3Q45.6 53.1 43.7 53.9Q43.9 57.8 39.1 60.6Q38.2 56.8 36.1 56.8Q34.8 60.6 29.3 61.5Q29.9 57.5 27.9 56.8Q25.4 59.9 20.0 58.7Q21.9 55.3 20.3 53.9Q16.9 55.8 12.2 52.8Q15.3 50.3 14.3 48.4Q10.4 48.9 7.1 44.4Q10.9 43.2 10.6 41.1Q6.8 40.2 5.4 34.8Q9.4 35.0 9.9 33.0Q6.6 30.7 7.3 25.2Q10.9 26.8 12.1 25.1Q9.9 21.9 12.5 16.9Q15.3 19.7 17.0 18.6Q16.1 14.8 20.3 11.1Q21.9 14.7 24.0 14.3Q24.5 10.4 29.7 8.5Q29.9 12.5 32.0 12.8z" fill="#D8641C" stroke="#8B0000" stroke-width="1.2" stroke-linejoin="round"/></g><path d="M35.4 18.1Q37.5 16.0 38.6 15.7Q40.6 19.7 42.0 21.0Q44.8 19.9 45.9 20.1Q46.1 24.6 46.8 26.3Q49.8 26.4 50.8 27.0Q49.1 31.2 49.1 33.0Q51.8 34.4 52.4 35.3Q49.2 38.5 48.4 40.2Q50.3 42.5 50.5 43.6Q46.3 45.2 44.9 46.4Q45.7 49.3 45.4 50.4Q40.9 50.1 39.1 50.6Q38.7 53.6 38.0 54.5Q34.0 52.4 32.2 52.2Q30.5 54.7 29.6 55.3Q26.7 51.7 25.2 50.8Q22.6 52.4 21.5 52.5Q20.4 48.1 19.3 46.6Q16.4 47.1 15.3 46.7Q16.1 42.3 15.7 40.5Q12.8 39.7 12.0 38.9Q14.5 35.2 14.9 33.4Q12.6 31.5 12.1 30.5Q15.9 28.0 17.0 26.5Q15.7 23.9 15.7 22.8Q20.2 22.1 21.8 21.2Q21.6 18.2 22.1 17.2Q26.4 18.4 28.3 18.2Q29.3 15.4 30.2 14.7Q33.7 17.6 35.4 18.1z" fill="#F4A12A" stroke="#8B0000" stroke-width="1" stroke-linejoin="round"/><circle cx="22.4" cy="24.6" r="4.2" fill="#F2C58C" stroke="#8B0000" stroke-width="1.2"/><circle cx="22.6" cy="24.9" r="2" fill="#E0906A"/><circle cx="41.6" cy="24.6" r="4.2" fill="#F2C58C" stroke="#8B0000" stroke-width="1.2"/><circle cx="41.4" cy="24.9" r="2" fill="#E0906A"/><path d="M32 22.8c6.6 0 11.2 4.2 12.2 10 .6 3.4-.4 6.8-2.6 9.4-2 2.4-4.6 4.8-9.6 4.8s-7.6-2.4-9.6-4.8c-2.2-2.6-3.2-6-2.6-9.4 1-5.8 5.6-10 12.2-10z" fill="#F6CF86" stroke="#8B0000" stroke-width="1.3"/><path d="M27 22.2l-.6-5 2.9 2.4 2.7-4.8 2.7 4.8 2.9-2.4-.6 5z" fill="#FFD54A" stroke="#B8860B" stroke-width="1" stroke-linejoin="round"/><circle cx="32" cy="20" r=".9" fill="#E0301E"/><path d="M29.8 24.6v3a2.2 2.2 0 0 0 4.4 0v-3" fill="none" stroke="#FFFBF0" stroke-width="1.3" stroke-linecap="round"/><path d="M32 24.4v5" stroke="#E0301E" stroke-width="1.2" stroke-linecap="round"/><path d="M24.6 31.2l5.2 1.6M39.4 31.2l-5.2 1.6" stroke="#8B0000" stroke-width="1.5" stroke-linecap="round"/><path d="M25.6 34.2q2.2-1.6 4.4 .2q-2.2 1.3-4.4-.2z" fill="#8B0000"/><path d="M38.4 34.2q-2.2-1.6-4.4 .2q2.2 1.3 4.4-.2z" fill="#8B0000"/><ellipse cx="28.9" cy="41.2" rx="3.9" ry="3.2" fill="#FFF1D6"/><ellipse cx="35.1" cy="41.2" rx="3.9" ry="3.2" fill="#FFF1D6"/><path d="M29.4 37.4h5.2c.6 0-.2 1.2-2.6 3-2.4-1.8-3.2-3-2.6-3z" fill="#6B2A12" stroke="#6B2A12" stroke-width=".8" stroke-linejoin="round"/><path d="M32 40.4v1.6" stroke="#8B0000" stroke-width="1"/><circle cx="27.4" cy="41.4" r=".55" fill="#8B0000"/><circle cx="29.4" cy="42.6" r=".55" fill="#8B0000"/><circle cx="36.6" cy="41.4" r=".55" fill="#8B0000"/><circle cx="34.6" cy="42.6" r=".55" fill="#8B0000"/><path d="M27.8 44.4q4.2 4.4 8.4 0q-4.2 1.4-8.4 0z" fill="#8B0000"/><path d="M29.2 44.9l.9 1.9.8-1.6M34.8 44.9l-.9 1.9-.8-1.6" fill="#FFFBF0"/></svg></span><span class="lbl">ஸ்ரீ லக்ஷ்மி நரசிம்மர்</span></a><a href="home.html#view-cat4" data-tab="catKrishna" data-key="rsTab_cat4"><span class="tabthumb"><svg class="ic vis" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Krishna"><defs><radialGradient id="krBg" cx="50%" cy="34%" r="72%"><stop offset="0" stop-color="#FBEFC8"/><stop offset="1" stop-color="#D9B25A"/></radialGradient></defs><rect width="64" height="64" fill="url(#krBg)"/><g class="ic-note n1"><path d="M12 16v8a2.4 2 0 1 1-1.6-1.9V14l6-1.5v2z" fill="#1F5FA8"/></g><g class="ic-sway2"><path d="M42 50C40 40 38 30 41 20" stroke="#1E8C7E" stroke-width="1.6" fill="none"/><ellipse cx="42" cy="17" rx="8.5" ry="11.5" fill="#1E8C7E"/><ellipse cx="42" cy="18" rx="5.4" ry="7.4" fill="#1F5FA8"/><ellipse cx="42" cy="19" rx="3" ry="4" fill="#3FB5A5"/><circle cx="42" cy="19.6" r="1.6" fill="#0B2A5B"/></g><path d="M8 50L54 33" stroke="#8B0000" stroke-width="6.4" stroke-linecap="round"/><path d="M8 50L54 33" stroke="#C98A2B" stroke-width="4.6" stroke-linecap="round"/><path d="M17 46.7l1.4 3.8M49 34.9l1.4 3.8" stroke="#E0A526" stroke-width="1.6"/><circle cx="24.7" cy="43.9" r="1.1" fill="#3A1A05"/><circle cx="28.7" cy="42.5" r="1.1" fill="#3A1A05"/><circle cx="32.6" cy="41.0" r="1.1" fill="#3A1A05"/><circle cx="36.6" cy="39.6" r="1.1" fill="#3A1A05"/><circle cx="40.6" cy="38.2" r="1.1" fill="#3A1A05"/><g class="ic-sway"><path d="M10 50c-1 4-1 7 0 10M10 50c1 4 2 7 1 10" stroke="#C8102E" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="10" cy="50" r="2" fill="#E0A526"/></g></svg></span><span class="lbl">ஸ்ரீ க்ருஷ்ணர்</span></a><a href="home.html#view-cat4" data-tab="cat6" data-key="rsTab_cat4"><span class="tabthumb"><svg class="ic vis" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sri Rama"><defs><radialGradient id="raBg" cx="50%" cy="34%" r="72%"><stop offset="0" stop-color="#FBEFC8"/><stop offset="1" stop-color="#D9B25A"/></radialGradient></defs><rect width="64" height="64" fill="url(#raBg)"/><path d="M20 8c14 8 14 40 0 48" fill="none" stroke="#8B0000" stroke-width="3.4" stroke-linecap="round"/><path d="M20 8c14 8 14 40 0 48" fill="none" stroke="#E0A526" stroke-width="1.2" stroke-linecap="round"/><path d="M20 8v48" stroke="#5A3A1A" stroke-width="1" class="ic-string"/><g class="ic-arrow"><path d="M14 32h38" stroke="#7A4A18" stroke-width="2" stroke-linecap="round"/><path d="M58 32l-8-4.5v9z" fill="#9AA4AE" stroke="#4A5058" stroke-width="1"/><path d="M14 32l-4-4h6l3 4-3 4h-6z" fill="#E8730A"/></g><circle cx="46" cy="14" r="3" fill="#E0301E" class="ic-pulse"/></svg></span><span class="lbl">ஸ்ரீ ராம்</span></a></div>
+    <div class="dh-tabs"><a href="home.html#view-cat4" data-tab="main" data-key="rsTab_cat4"><span class="lbl" data-rs-ui="tabGeneral">பொது</span></a><a class="on" href="#" data-tab="nar" data-key="rsTab_cat4"><span class="lbl">நாராயணீயம்</span></a><a href="divyaprabandham.html" data-tab="dpm" data-key="rsTab_cat4"><span class="lbl">நாலாயிர திவ்ய ப்ரபந்தம்</span></a></div>
+  </div>
+
+  <div class="chips" id="letterChips"></div>
+
+  <div class="count" id="count"></div>
+  <ul id="list"></ul>
+  <div id="empty">பொருந்தும் தசகம் இல்லை</div>
+
+<script src="translit.js"></script>
+<script src="names.js"></script>
+<script src="langswitch.js"></script>
+<script src="navbar.js"></script>
+<script src="favorites.js"></script>
+<script src="lists.js"></script>
+<script>
+var DASHAKAS = [{"n": 1, "d": "१", "t": "भगवतः स्वरूपं तथा माहात्म्यम्", "e": "Form and Glory of the Lord", "h": "rs_vishnu_narayaneeyam_001.html", "c": 10, "k": "भगवतः स्वरूपं तथा माहात्म्यम् Form and Glory of the Lord सान्द्रानन्दावबोधात्मकमनुपमितं कालदेशावधिभ्यां निर्मुक्तं नित्यमुक्तं निगमशतसहस्रेण निर्भास्यमानम् ।"}, {"n": 2, "d": "२", "t": "भगवतः स्वरूपमाधुर्यं तथा भक्तिमहत्त्वम्", "e": "Form of the Lord and Greatness of Devotion", "h": "rs_vishnu_narayaneeyam_002.html", "c": 10, "k": "भगवतः स्वरूपमाधुर्यं तथा भक्तिमहत्त्वम् Form of the Lord and Greatness of Devotion सूर्यस्पर्धिकिरीटमूर्ध्वतिलकप्रोद्भासिफालान्तरं कारुण्याकुलनेत्रमार्द्रहसितोल्लासं सुनासापुटम् ।"}, {"n": 3, "d": "३", "t": "उत्तमभक्तस्य गुणाः", "e": "The Qualities of the Perfect Devotee", "h": "rs_vishnu_narayaneeyam_003.html", "c": 10, "k": "उत्तमभक्तस्य गुणाः The Qualities of the Perfect Devotee पठन्तो नामानि प्रमदभरसिन्धौ निपतिताः स्मरन्तो रूपं ते वरद कथयन्तो गुणकथाः ।"}, {"n": 4, "d": "४", "t": "योगाभ्यासः तथा योगसिद्धिः", "e": "Yoga and Its Attainment", "h": "rs_vishnu_narayaneeyam_004.html", "c": 15, "k": "योगाभ्यासः तथा योगसिद्धिः Yoga and Its Attainment कल्यतां मम कुरुष्व तावतीं कल्यते भवदुपासनं यया । स्पष्टमष्टविधयोगचर्यया पुष्टयाऽऽशु तव तुष्टिमाप्नुयाम्"}, {"n": 5, "d": "५", "t": "विराट्-पुरुषोत्पत्तिः", "e": "Cosmic Evolution", "h": "rs_vishnu_narayaneeyam_005.html", "c": 10, "k": "विराट्-पुरुषोत्पत्तिः Cosmic Evolution व्यक्ताव्यक्तमिदं न किञ्चिदभवत्प्राक्प्राकृतप्रक्षये मायायां गुणसाम्यरुद्धविकृतौ त्वय्यागतायां लयम् ।"}, {"n": 6, "d": "६", "t": "विराट्-स्वरूपवर्णनम्", "e": "The Cosmos as the Form of the Lord", "h": "rs_vishnu_narayaneeyam_006.html", "c": 10, "k": "विराट्-स्वरूपवर्णनम् The Cosmos as the Form of the Lord एवं चतुर्दशजगन्मयतां गतस्य पातालमीश तव पादतलं वदन्ति । पादोर्ध्वदेशमपि देव रसातलं ते गुल्फद्वयं खलु महातलमद्भुतात्मन्"}, {"n": 7, "d": "७", "t": "ब्रह्मणः जन्म, तपः तथा वैकुण्ठदर्शनम्", "e": "Brahma's Origin, Penance and Vision of Vaikuntha", "h": "rs_vishnu_narayaneeyam_007.html", "c": 10, "k": "ब्रह्मणः जन्म, तपः तथा वैकुण्ठदर्शनम् Brahma's Origin, Penance and Vision of Vaikuntha एवं देव चतुर्दशात्मकजगद्रूपेण जातः पुन- स्तस्योर्ध्वं खलु सत्यलोकनिलये जातोऽसि धाता स्वयम् ।"}, {"n": 8, "d": "८", "t": "प्रलयवर्णनम्", "e": "Description of Pralaya", "h": "rs_vishnu_narayaneeyam_008.html", "c": 13, "k": "प्रलयवर्णनम् Description of Pralaya एवं तावत्प्राकृतप्रक्षयान्ते ब्राह्मे कल्पे ह्यादिमे लब्धजन्मा । ब्रह्मा भूयस्त्वत्त एवाप्य वेदान् सृष्टिं चक्रे पूर्वकल्पोपमानाम्"}, {"n": 9, "d": "९", "t": "ब्रह्मणः तपः तथा लोकसृष्टिः", "e": "Description of Creation", "h": "rs_vishnu_narayaneeyam_009.html", "c": 10, "k": "ब्रह्मणः तपः तथा लोकसृष्टिः Description of Creation स्थितः स कमलोद्भवस्तव हि नाभिपङ्केरुहे कुतः स्विदिदमम्बुधावुदितमित्यनालोकयन् ।"}, {"n": 10, "d": "१०", "t": "सृष्टिवैविध्यम्", "e": "The Variety of Creation", "h": "rs_vishnu_narayaneeyam_010.html", "c": 10, "k": "सृष्टिवैविध्यम् The Variety of Creation वैकुण्ठ वर्धितबलोऽथ भवत्प्रसादा- दम्भोजयोनिरसृजत्किल जीवदेहान् ।"}, {"n": 11, "d": "११", "t": "सनकादीनां वैकुण्ठदर्शनम् । हिरण्याक्षस्य तथा हिरण्यकशिपोः जननम्", "e": "Entry of Sanaka and Others into Vaikuntha, and the Birth of Hiranyaksha and Hiranyakashipu", "h": "rs_vishnu_narayaneeyam_011.html", "c": 10, "k": "सनकादीनां वैकुण्ठदर्शनम् । हिरण्याक्षस्य तथा हिरण्यकशिपोः जननम् Entry of Sanaka and Others into Vaikuntha, and the Birth of Hiranyaksha and Hiranyakashipu क्रमेण सर्गे परिवर्धमाने कदापि दिव्याः सनकादयस्ते । भवद्विलोकाय विकुण्ठलोकं प्रपेदिरे मारुतमन्दिरेश"}, {"n": 12, "d": "१२", "t": "वराहावतारम्", "e": "The Boar Incarnation", "h": "rs_vishnu_narayaneeyam_012.html", "c": 10, "k": "वराहावतारम् The Boar Incarnation स्वायम्भुवो मनुरथो जनसर्गशीलो दृष्ट्वा महीमसमये सलिले निमग्नाम् । स्रष्टारमाप शरणं भवदङ्घ्रिसेवातुष्टाशयं मुनिजनैः सह सत्यलोके"}, {"n": 13, "d": "१३", "t": "हिरण्याक्षवधम्", "e": "The Slaying of Hiranyaksha", "h": "rs_vishnu_narayaneeyam_013.html", "c": 10, "k": "हिरण्याक्षवधम् The Slaying of Hiranyaksha हिरण्याक्षं तावद्वरद भवदन्वेषणपरं चरन्तं सांवर्ते पयसि निजजङ्घापरिमिते ।"}, {"n": 14, "d": "१४", "t": "कपिलावतारम्", "e": "The Kapila Incarnation", "h": "rs_vishnu_narayaneeyam_014.html", "c": 10, "k": "कपिलावतारम् The Kapila Incarnation समनुस्मृततावकाङ्घ्रियुग्मः स मनुः पङ्कजसम्भवाङ्गजन्मा । निजमन्तरमन्तरायहीनं चरितं ते कथयन्सुखं निनाय"}, {"n": 15, "d": "१५", "t": "कपिलोपदेशम्", "e": "The Teachings of Kapila", "h": "rs_vishnu_narayaneeyam_015.html", "c": 10, "k": "कपिलोपदेशम् The Teachings of Kapila मतिरिह गुणसक्ता बन्धकृत्तेष्वसक्ता त्वमृतकृदुपरुन्धे भक्तियोगस्तु सक्तिम् ।"}, {"n": 16, "d": "१६", "t": "नरनारायणावतारं तथा दक्षयागः", "e": "Nara Narayana and Dakshayaga", "h": "rs_vishnu_narayaneeyam_016.html", "c": 10, "k": "नरनारायणावतारं तथा दक्षयागः Nara Narayana and Dakshayaga दक्षो विरिञ्चतनयोऽथ मनोस्तनूजां लब्ध्वा प्रसूतिमिह षोडश चाप कन्याः । धर्मे त्रयोदश ददौ पितृषु स्वधां च स्वाहां हविर्भुजि सतीं गिरिशे त्वदंशे"}, {"n": 17, "d": "१७", "t": "ध्रुवचरितम्", "e": "The Story of Dhruva", "h": "rs_vishnu_narayaneeyam_017.html", "c": 11, "k": "ध्रुवचरितम् The Story of Dhruva उत्तानपादनृपतेर्मनुनन्दनस्य जाया बभूव सुरुचिर्नितरामभीष्टा । अन्या सुनीतिरिति भर्तुरनादृता सा त्वामेव नित्यमगतिः शरणं गताऽभूत्"}, {"n": 18, "d": "१८", "t": "पृथुचरितम्", "e": "The Story of Prithu", "h": "rs_vishnu_narayaneeyam_018.html", "c": 10, "k": "पृथुचरितम् The Story of Prithu जातस्य ध्रुवकुल एव तुङ्गकीर्तेरङ्गस्य व्यजनि सुतः स वेननामा । तद्दोषव्यथितमतिः स राजवर्यस्त्वत्पादे निहितमना वनं गतोऽभूत्"}, {"n": 19, "d": "१९", "t": "प्रचेतॄणां चरितम्", "e": "The Story of Pracetas", "h": "rs_vishnu_narayaneeyam_019.html", "c": 10, "k": "प्रचेतॄणां चरितम् The Story of Pracetas पृथोस्तु नप्ता पृथुधर्मकर्मठः प्राचीनबर्हिर्युवतौ शतद्रुतौ । प्रचेतसो नाम सुचेतसः सुतानजीजनत्त्वत्करुणाङ्कुरानिव"}, {"n": 20, "d": "२०", "t": "ऋषभयोगीश्वरचरितम्", "e": "The Story of Rishabhayogishvara", "h": "rs_vishnu_narayaneeyam_020.html", "c": 10, "k": "ऋषभयोगीश्वरचरितम् The Story of Rishabhayogishvara प्रियव्रतस्य प्रियपुत्रभूतादाग्नीध्रराजादुदितो हि नाभिः । त्वां दृष्टवानिष्टदमिष्टिमध्ये तवैव तुष्ट्यै कृतयज्ञकर्मा"}, {"n": 21, "d": "२१", "t": "नव वर्षाः तथा सप्तद्वीपाः । जम्बूद्वीपादिषु उपासनापद्धतिः", "e": "Mode of Worship in Jambudvipa, etc.", "h": "rs_vishnu_narayaneeyam_021.html", "c": 12, "k": "नव वर्षाः तथा सप्तद्वीपाः । जम्बूद्वीपादिषु उपासनापद्धतिः Mode of Worship in Jambudvipa, etc. मध्योद्भवे भुव इलावृतनाम्नि वर्षे गौरीप्रधानवनिताजनमात्रभाजि । शर्वेण मन्त्रनुतिभिः समुपास्यमानं सङ्कर्षणात्मकमधीश्वर संश्रये त्वाम्"}, {"n": 22, "d": "२२", "t": "अजामिलोपाख्यानम्", "e": "The Story of Ajamila", "h": "rs_vishnu_narayaneeyam_022.html", "c": 11, "k": "अजामिलोपाख्यानम् The Story of Ajamila अजामिलो नाम महीसुरः पुरा चरन्विभो धर्मपथान् गृहाश्रमी । गुरोर्गिरा काननमेत्य दृष्टवान्सुधृष्टशीलां कुलटां मदाकुलाम्"}, {"n": 23, "d": "२३", "t": "दक्षचरितं तथा चित्रकेतूपाख्यानम्", "e": "The Stories of Daksha, Chitraketu, etc.", "h": "rs_vishnu_narayaneeyam_023.html", "c": 11, "k": "दक्षचरितं तथा चित्रकेतूपाख्यानम् The Stories of Daksha, Chitraketu, etc. प्राचेतसस्तु भगवन्नपरोऽहि दक्षस्त्वत्सेवनं व्यधित सर्गविवृद्धिकामः । आविर्बभूविथ तदा लसदष्टबाहुस्तस्मै वरं ददिथ तां च वधूमसिक्नीम्"}, {"n": 24, "d": "२४", "t": "प्रह्लादचरितम्", "e": "The Story of Prahlada", "h": "rs_vishnu_narayaneeyam_024.html", "c": 10, "k": "प्रह्लादचरितम् The Story of Prahlada हिरण्याक्षे पोत्रिप्रवरवपुषा देव भवता हते शोकक्रोधग्लपितघृतिरेतस्य सहजः ।"}, {"n": 25, "d": "२५", "t": "नरसिंहावतारम्", "e": "Incarnation as Narasimha", "h": "rs_vishnu_narayaneeyam_025.html", "c": 10, "k": "नरसिंहावतारम् Incarnation as Narasimha स्तम्भे घट्टयतो हिरण्यकशिपोः कर्णौ समाचूर्णय- न्नाघूर्णज्जगदण्डकुण्डकुहरो घोरस्तवाभूद्रवः ।"}, {"n": 26, "d": "२६", "t": "गजेन्द्रमोक्षम्", "e": "The Liberation of Gajendra", "h": "rs_vishnu_narayaneeyam_026.html", "c": 10, "k": "गजेन्द्रमोक्षम् The Liberation of Gajendra इन्द्रद्युम्नः पाण्ड्यखण्डाधिराजस्त्वद्भक्तात्मा चन्दनाद्रौ कदाचित् । त्वत्सेवायां मग्नधीरालुलोके नैवागस्त्यं प्राप्तमातिथ्यकामम्"}, {"n": 27, "d": "२७", "t": "क्षीराब्धिमथनं तथा कूर्मावतारम्", "e": "Churning of the Milk Ocean and Tortoise Incarnation", "h": "rs_vishnu_narayaneeyam_027.html", "c": 11, "k": "क्षीराब्धिमथनं तथा कूर्मावतारम् Churning of the Milk Ocean and Tortoise Incarnation दुर्वासास्सुरवनिताऽऽप्तदिव्यमाल्यं शक्राय स्वयमुपदाय तत्र भूयः । नागेन्द्रप्रतिमृदिते शशाप शक्रं का क्षान्तिस्त्वदितरदेवतांशजानाम्"}, {"n": 28, "d": "२८", "t": "लक्ष्मीस्वयंवरं तथा अमृतोत्पत्तिः", "e": "Self-Choice Marriage of Lakshmi and Emergence of Nectar", "h": "rs_vishnu_narayaneeyam_028.html", "c": 10, "k": "लक्ष्मीस्वयंवरं तथा अमृतोत्पत्तिः Self-Choice Marriage of Lakshmi and Emergence of Nectar गरलं तरलानलं पुरस्ताज्जलधेरुद्विजगाल कालकूटम् । अमरस्तुतिवादमोदनिघ्नो गिरिशस्तन्निपपौ भवत्प्रियार्थम्"}, {"n": 29, "d": "२९", "t": "मोहिन्यवतारं आदि", "e": "Mohini Incarnation, etc.", "h": "rs_vishnu_narayaneeyam_029.html", "c": 10, "k": "मोहिन्यवतारं आदि Mohini Incarnation, etc. उद्गच्छतस्तव करादमृतं हरत्सु दैत्येषु तानशरणाननुनीय देवान् । सद्यस्तिरोदधिथ देव भवत्प्रभावादुद्यत्स्वयूथ्यकलहा दितिजा बभूवुः"}, {"n": 30, "d": "३०", "t": "वामनावतारम्", "e": "Vamana Incarnation", "h": "rs_vishnu_narayaneeyam_030.html", "c": 10, "k": "वामनावतारम् Vamana Incarnation शक्रेण संयति हतोऽपि बलिर्महात्मा शुक्रेण जीविततनुः क्रतुवर्धितोष्मा । विक्रान्तिमान् भयनिलीनसुरां त्रिलोकीं चक्रे वशे स तव चक्रमुखादभीतः"}, {"n": 31, "d": "३१", "t": "बलिदर्पहरणम्", "e": "Humbling of Bali", "h": "rs_vishnu_narayaneeyam_031.html", "c": 10, "k": "बलिदर्पहरणम् Humbling of Bali प्रीत्या दैत्यस्तव तनुमहःप्रेक्षणात्सर्वथाऽपि त्वामाराध्यन्नजित रचयन्नञ्जलिं सञ्जगाद ।"}, {"n": 32, "d": "३२", "t": "मत्स्यावतारम्", "e": "Matsya Avatar", "h": "rs_vishnu_narayaneeyam_032.html", "c": 10, "k": "मत्स्यावतारम् Matsya Avatar पुरा हयग्रीवमहासुरेण षष्ठान्तरान्तोद्यदकाण्डकल्पे । निद्रोन्मुखब्रह्ममुखाद्धृतेषु वेदेष्वधित्सः किल मत्स्यरूपम्"}, {"n": 33, "d": "३३", "t": "अम्बरीषचरितम्", "e": "The Story of Ambarisha", "h": "rs_vishnu_narayaneeyam_033.html", "c": 10, "k": "अम्बरीषचरितम् The Story of Ambarisha वैवस्वताख्यमनुपुत्रनभागजातनाभागनामकनरेन्द्रसुतोऽम्बरीषः । सप्तार्णवावृतमहीदयितोऽपि रेमे त्वत्सङ्गिषु त्वयि च मग्नमनास्सदैव"}, {"n": 34, "d": "३४", "t": "श्रीरामावतारम्-१", "e": "Sri Rama Avatar — Part 1", "h": "rs_vishnu_narayaneeyam_034.html", "c": 10, "k": "श्रीरामावतारम्-१ Sri Rama Avatar — Part 1 गीर्वाणैरर्थ्यमानो दशमुखनिधनं कोसलेऽष्वृष्यश‍ृङ्गे पुत्रीयामिष्टिमिष्ट्वा ददुषि दशरथक्ष्माभृते पायसाग्र्यम् ।"}, {"n": 35, "d": "३५", "t": "श्रीरामावतारम्-२", "e": "Sri Rama Avatar — Part 2", "h": "rs_vishnu_narayaneeyam_035.html", "c": 10, "k": "श्रीरामावतारम्-२ Sri Rama Avatar — Part 2 नीतस्सुग्रीवमैत्रीं तदनु हनुमता दुन्दुभेः कायमुच्चैः क्षिप्त्वाङ्गुष्ठेन भूयो लुलविथ युगपत्पत्रिणा सप्त सालान् ।"}, {"n": 36, "d": "३६", "t": "परशुरामावतारम्", "e": "Parasurama Avatar", "h": "rs_vishnu_narayaneeyam_036.html", "c": 11, "k": "परशुरामावतारम् Parasurama Avatar अत्रेः पुत्रतया पुरा त्वमनसूयायां हि दत्ताभिधो जातः शिष्यनिबन्धतन्द्रितमनाः स्वस्थश्चरन्कान्तया ।"}, {"n": 37, "d": "३७", "t": "श्रीकृष्णावतारोपक्रमम्", "e": "Prelude to the Incarnation as Krishna", "h": "rs_vishnu_narayaneeyam_037.html", "c": 10, "k": "श्रीकृष्णावतारोपक्रमम् Prelude to the Incarnation as Krishna सान्द्रानन्दतनो हरे ननु पुरा दैवासुरे सङ्गरे त्वत्कृत्ता अपि कर्मशेषवशतो ये ते न याता गतिम् ।"}, {"n": 38, "d": "३८", "t": "श्रीकृष्णावतारम्", "e": "Incarnation of Sri Krishna", "h": "rs_vishnu_narayaneeyam_038.html", "c": 10, "k": "श्रीकृष्णावतारम् Incarnation of Sri Krishna आनन्दरूप भगवन्नयि तेऽवतारे प्राप्ते प्रदीप्तभवदङ्गनिरीयमाणैः ।"}, {"n": 39, "d": "३९", "t": "योगमाया प्रादुर्भावं तथा गोकुले कृष्णजन्मोत्सवम्", "e": "Manifestation of Yogamaya and Celebration of Birth of Sri Krishna at Gokula", "h": "rs_vishnu_narayaneeyam_039.html", "c": 10, "k": "योगमाया प्रादुर्भावं तथा गोकुले कृष्णजन्मोत्सवम् Manifestation of Yogamaya and Celebration of Birth of Sri Krishna at Gokula भवन्तमयमुद्वहन् यदुकुलोद्वहो निस्सरन् ददर्श गगनोच्चलज्जलभरां कलिन्दात्मजाम् ।"}, {"n": 40, "d": "४०", "t": "पूतनामोक्षम्", "e": "Salvation of Putana", "h": "rs_vishnu_narayaneeyam_040.html", "c": 10, "k": "पूतनामोक्षम् Salvation of Putana तदनु नन्दममन्दशुभास्पदं नृपपुरीं करदानकृते गतम् । समवलोक्य जगाद भवत्पिता विदितकंससहायजनोद्यमः"}, {"n": 41, "d": "४१", "t": "पूतनादहनं तथा कृष्णलाळनाह्लादम्", "e": "Cremation of Putana and Joy of Caressing Krishna", "h": "rs_vishnu_narayaneeyam_041.html", "c": 10, "k": "पूतनादहनं तथा कृष्णलाळनाह्लादम् Cremation of Putana and Joy of Caressing Krishna व्रजेश्वरः शौरिवचो निशम्य समाव्रजन्नध्वनि भीतचेताः । निष्पिष्टनिश्शेषतरुं निरीक्ष्य कञ्चित्पदार्थं शरणं गतस्त्वाम्"}, {"n": 42, "d": "४२", "t": "शकटासुरवधम्", "e": "Slaying of Shakatasura", "h": "rs_vishnu_narayaneeyam_042.html", "c": 11, "k": "शकटासुरवधम् Slaying of Shakatasura कदापि जन्मर्क्षदिने तव प्रभो निमन्त्रितज्ञातिवधूमहीसुरा । महानसस्त्वां सविधे निधाय सा महानसादौ ववृते व्रजेश्वरी"}, {"n": 43, "d": "४३", "t": "तृणावर्तवधम्", "e": "The Slaying of Trinavarta", "h": "rs_vishnu_narayaneeyam_043.html", "c": 10, "k": "तृणावर्तवधम् The Slaying of Trinavarta त्वामेकदा गुरुमरुत्पुरनाथ वोढुं गाढाधिरूढगरिमाणमपारयन्ती ।"}, {"n": 44, "d": "४४", "t": "नामकरणसंस्कारादि", "e": "Naming Ceremony, etc.", "h": "rs_vishnu_narayaneeyam_044.html", "c": 10, "k": "नामकरणसंस्कारादि Naming Ceremony, etc. गूढं वसुदेवगिरा कर्तुं ते निष्क्रियस्य संस्कारान् । हृद्गतहोरातत्वो गर्गमुनिस्त्वद्गृहं विभो गतवान्"}, {"n": 45, "d": "४५", "t": "श्रीकृष्णस्य बाललीलाः", "e": "Krishna's Childhood Pranks", "h": "rs_vishnu_narayaneeyam_045.html", "c": 10, "k": "श्रीकृष्णस्य बाललीलाः Krishna's Childhood Pranks अयि सबल मुरारे पाणिजानुप्रचारैः किमपि भवनभागान् भूषयन्तौ भवन्तौ ।"}, {"n": 46, "d": "४६", "t": "विश्वरूपदर्शनम्", "e": "Revelation of the Cosmic Form", "h": "rs_vishnu_narayaneeyam_046.html", "c": 10, "k": "विश्वरूपदर्शनम् Revelation of the Cosmic Form अयि देव पुरा किल त्वयि स्वयमुत्तानशये स्तनन्धये । परिजृम्भणतो व्यपावृते वदने विश्वमचष्ट वल्लवी"}, {"n": 47, "d": "४७", "t": "उलूखलबन्धनम्", "e": "Tying Krishna to the Mortar", "h": "rs_vishnu_narayaneeyam_047.html", "c": 10, "k": "उलूखलबन्धनम् Tying Krishna to the Mortar एकदा दधिविमाथकारिणीं मातरं समुपसेदिवान् भवान् । स्तन्यलोलुपतया निवारयन्नङ्कमेत्य पपिवान्पयोधरौ"}, {"n": 48, "d": "४८", "t": "नळकूबर-मणिग्रीवयोः शापमोक्षम्", "e": "Redemption of Nalakubara and Manigriva", "h": "rs_vishnu_narayaneeyam_048.html", "c": 10, "k": "नळकूबर-मणिग्रीवयोः शापमोक्षम् Redemption of Nalakubara and Manigriva मुदा सुरौघैस्त्वमुदारसम्मदैरुदीर्य दामोदर इत्यभिष्टुतः । मृदूदरः स्वैरमुलूखले लगन्नदूरतो द्वौ ककुभावुदैक्षथाः"}, {"n": 49, "d": "४९", "t": "वृन्दावनप्रवेशम्", "e": "Journey to Vrindavana", "h": "rs_vishnu_narayaneeyam_049.html", "c": 10, "k": "वृन्दावनप्रवेशम् Journey to Vrindavana भवत्प्रभावाविदुरा हि गोपास्तरुप्रपातादिकमत्र गोष्ठे । अहेतुमुत्पातगणं विशङ्क्य प्रयातुमन्यत्र मनो वितेनुः"}, {"n": 50, "d": "५०", "t": "वत्सासुर-बकासुरयोः वधम्", "e": "Slaying of Vatsasura and Bakasura", "h": "rs_vishnu_narayaneeyam_050.html", "c": 10, "k": "वत्सासुर-बकासुरयोः वधम् Slaying of Vatsasura and Bakasura तरलमधुकृद्वृन्दे वृन्दावनेऽथ मनोहरे पशुपशिशुभिस्साकं वत्सानुपालनलोलुपः ।"}, {"n": 51, "d": "५१", "t": "अघासुरवधम्", "e": "Slaying of Aghasura", "h": "rs_vishnu_narayaneeyam_051.html", "c": 10, "k": "अघासुरवधम् Slaying of Aghasura कदाचन व्रजशिशुभिः समं भवान् वनाशने विहितमतिः प्रगेतराम् । समावृतो बहुतरवत्समण्डलैः सतेमनैर्निरगमदीश जेमनैः"}, {"n": 52, "d": "५२", "t": "वत्सस्तेयं तथा ब्रह्मगर्वशमनम्", "e": "The Stealing of the Calves by Brahma and Humbling of Brahma's Pride", "h": "rs_vishnu_narayaneeyam_052.html", "c": 10, "k": "वत्सस्तेयं तथा ब्रह्मगर्वशमनम् The Stealing of the Calves by Brahma and Humbling of Brahma's Pride अन्यावतारनिकरेष्वनिरीक्षितं ते भूमातिरेकमभिवीक्ष्य तदाघमोक्षे । ब्रह्मा परीक्षितुमनाः स परोक्षभावं निन्येऽथ वत्सकगणान्प्रवितत्य मायाम्"}, {"n": 53, "d": "५३", "t": "धेनुकासुरवधम्", "e": "Slaying of Dhenukasura", "h": "rs_vishnu_narayaneeyam_053.html", "c": 10, "k": "धेनुकासुरवधम् Slaying of Dhenukasura अतीत्य बाल्यं जगतां पते त्वमुपेत्य पौगण्डवयो मनोज्ञम् । उपेक्ष्य वत्सावनमुत्सवेन प्रावर्तथा गोगणपालनायाम्"}, {"n": 54, "d": "५४", "t": "कालियस्य कालिन्दीप्राप्तिः तथा विषबाधा", "e": "Reason for Kaliya Coming to the Yamuna and Affliction by Poison", "h": "rs_vishnu_narayaneeyam_054.html", "c": 10, "k": "कालियस्य कालिन्दीप्राप्तिः तथा विषबाधा Reason for Kaliya Coming to the Yamuna and Affliction by Poison त्वत्सेवोत्कः सौभरिर्नाम पूर्वं कालिन्द्यन्तर्द्वादशाब्दं तपस्यन् । मीनव्राते स्नेहवान्भोगलोले तार्क्ष्यं साक्षादैक्षताग्रे कदाचित्"}, {"n": 55, "d": "५५", "t": "कालियनर्तनम्", "e": "Krishna's Dance on Kaliya", "h": "rs_vishnu_narayaneeyam_055.html", "c": 10, "k": "कालियनर्तनम् Krishna's Dance on Kaliya अथ वारिणि घोरतरं फणिनं प्रतिवारयितुं कृतधीर्भगवन् । द्रुतमारिथ तीरगनीपतरुं विषमारुतशोषितपर्णचयम्"}, {"n": 56, "d": "५६", "t": "कालियगर्वशमनं तथा भगवदनुग्रहम्", "e": "Humbling of Kaliya's Pride and Lord Blessing Kaliya", "h": "rs_vishnu_narayaneeyam_056.html", "c": 10, "k": "कालियगर्वशमनं तथा भगवदनुग्रहम् Humbling of Kaliya's Pride and Lord Blessing Kaliya रुचिरकम्पितकुण्डलमण्डलः सुचिरमीश ननर्तिथ पन्नगे । अमरताडितदुन्दुभिसुन्दरं वियति गायति दैवतयौवते"}, {"n": 57, "d": "५७", "t": "प्रलम्बासुरवधम्", "e": "Slaying of Pralambasura", "h": "rs_vishnu_narayaneeyam_057.html", "c": 11, "k": "प्रलम्बासुरवधम् Slaying of Pralambasura रामसखः क्वापि दिने कामद भगवन् गतो भवान्विपिनम् । सूनुभिरपि गोपानां धेनुभिरभिसंवृतो लसद्वेषः"}, {"n": 58, "d": "५८", "t": "दावाग्निसंरक्षणं तथा ऋतुवर्णनम्", "e": "Rescue from Forest Fire and Description of Seasons", "h": "rs_vishnu_narayaneeyam_058.html", "c": 10, "k": "दावाग्निसंरक्षणं तथा ऋतुवर्णनम् Rescue from Forest Fire and Description of Seasons त्वयि विहरणलोले बालजालैः प्रलम्ब- प्रमथनसविलम्बे धेनवः स्वैरचाराः ।"}, {"n": 59, "d": "५९", "t": "वेणुगानवर्णनम्", "e": "Krishna Playing the Flute", "h": "rs_vishnu_narayaneeyam_059.html", "c": 10, "k": "वेणुगानवर्णनम् Krishna Playing the Flute त्वद्वपुर्नवकलायकोमलं प्रेमदोहनमशेषमोहनम् । ब्रह्मतत्त्वपरचिन्मुदात्मकं वीक्ष्य सम्मुमुहुरन्वहं स्त्रियः"}, {"n": 60, "d": "६०", "t": "गोपीवस्त्रापहरणम्", "e": "Stealing the Clothes of the Gopikas", "h": "rs_vishnu_narayaneeyam_060.html", "c": 11, "k": "गोपीवस्त्रापहरणम् Stealing the Clothes of the Gopikas मदनातुरचेतसोऽन्वहं भवदङ्घ्रिद्वयदास्यकाम्यया । यमुनातटसीम्नि सैकतीं तरलाक्ष्यो गिरिजां समार्चिचन्"}, {"n": 61, "d": "६१", "t": "विप्रपत्न्यनुग्रहम्", "e": "Blessing the Wives of the Performers of Vedic Sacrifices", "h": "rs_vishnu_narayaneeyam_061.html", "c": 10, "k": "विप्रपत्न्यनुग्रहम् Blessing the Wives of the Performers of Vedic Sacrifices ततश्च वृन्दावनतोऽतिदूरतो वनं गतस्त्वं खलु गोपगोकुलैः । हृदन्तरे भक्ततरद्विजाङ्गनाकदम्बकानुग्रहणाग्रहं वहन्"}, {"n": 62, "d": "६२", "t": "इन्द्रयज्ञनिरोधनं तथा गोवर्धनयागम्", "e": "Blocking of the Sacrifice to Indra and Performance of Sacrifice to Govardhana", "h": "rs_vishnu_narayaneeyam_062.html", "c": 10, "k": "इन्द्रयज्ञनिरोधनं तथा गोवर्धनयागम् Blocking of the Sacrifice to Indra and Performance of Sacrifice to Govardhana कदाचिद्गोपालान् विहितमखसम्भारविभवान् निरीक्ष्य त्वं शौरे मघवमदमुध्वंसितुमनाः ।"}, {"n": 63, "d": "६३", "t": "गोवर्धनोद्धारणम्", "e": "Holding Up the Govardhana Mountain", "h": "rs_vishnu_narayaneeyam_063.html", "c": 10, "k": "गोवर्धनोद्धारणम् Holding Up the Govardhana Mountain ददृशिरे किल तत्क्षणमक्षतस्तनितजृम्भितकम्पितदिक्तटाः । सुषमया भवदङ्गतुलां गता व्रजपदोपरि वारिधरास्त्वया"}, {"n": 64, "d": "६४", "t": "गोविन्दपट्टाभिषेकम्", "e": "Crowning as Govinda", "h": "rs_vishnu_narayaneeyam_064.html", "c": 10, "k": "गोविन्दपट्टाभिषेकम् Crowning as Govinda आलोक्य शैलोद्धरणादिरूपं प्रभावमुच्चैस्तव गोपलोकाः । विश्वेश्वरं त्वामभिमत्य विश्वे नन्दं भवज्जातकमन्वपृच्छन्"}, {"n": 65, "d": "६५", "t": "गोपिकानां भगवत्सामीप्यप्राप्तिः", "e": "Gopikas' Coming to Krishna", "h": "rs_vishnu_narayaneeyam_065.html", "c": 9, "k": "गोपिकानां भगवत्सामीप्यप्राप्तिः Gopikas' Coming to Krishna गोपीजनाय कथितं नियमावसाने मारोत्सवं त्वमथ साधयितुं प्रवृत्तः ।"}, {"n": 66, "d": "६६", "t": "गोपीजनाह्लादनम्", "e": "Delighting the Gopikas", "h": "rs_vishnu_narayaneeyam_066.html", "c": 10, "k": "गोपीजनाह्लादनम् Delighting the Gopikas उपयातानां सुदृशां कुसुमायुधबाणपातविवशानाम् । अभिवाञ्छितं विधातुं कृतमतिरपि ता जगाथ वाममिव"}, {"n": 67, "d": "६७", "t": "श्रीकृष्णतिरोधानं तथा पुनः प्रत्यक्षीभूय गोपिकाः प्रीणनम्", "e": "Disappearance of the Lord and Reappearance, etc.", "h": "rs_vishnu_narayaneeyam_067.html", "c": 10, "k": "श्रीकृष्णतिरोधानं तथा पुनः प्रत्यक्षीभूय गोपिकाः प्रीणनम् Disappearance of the Lord and Reappearance, etc. स्फुरत्परानन्दरसात्मकेन त्वया समासादितभोगलीलाः । असीममानन्दभरं प्रपन्ना महान्तमापुर्मदमम्बुजाक्ष्यः"}, {"n": 68, "d": "६८", "t": "गपिकानां आह्लादप्रकटनम्", "e": "Gopikas in the Lord's Joyous Company", "h": "rs_vishnu_narayaneeyam_068.html", "c": 10, "k": "गपिकानां आह्लादप्रकटनम् Gopikas in the Lord's Joyous Company तव विलोकनाद्गोपिकाजनाः प्रमदसङ्कुलाः पङ्कजेक्षण । अमृतधारया सम्प्लुता इव स्तिमिततां दधुस्त्वत्पुरोगताः"}, {"n": 69, "d": "६९", "t": "रासक्रीडा", "e": "Rasakreeda", "h": "rs_vishnu_narayaneeyam_069.html", "c": 11, "k": "रासक्रीडा Rasakreeda केशपाशधृतपिञ्छिकावितति सञ्चलन्मकरकुण्डलं हारजालवनमालिकाललितमङ्गरागघनसौरभम् ।"}, {"n": 70, "d": "७०", "t": "सुदर्शनशापमोक्षं तथा शङ्खचूड-अरिष्टवधम्", "e": "Salvation of Sudarshana and Slaying of Shankhachuda and Arishta", "h": "rs_vishnu_narayaneeyam_070.html", "c": 10, "k": "सुदर्शनशापमोक्षं तथा शङ्खचूड-अरिष्टवधम् Salvation of Sudarshana and Slaying of Shankhachuda and Arishta इति त्वयि रसाकुलं रमितवल्लभे वल्लवाः कदापि पुनरम्बिकाकमितुरम्बिकाकानने ।"}, {"n": 71, "d": "७१", "t": "केशी तथा व्योमासुरवधम्", "e": "Slaying of Kesi and Vyomasura", "h": "rs_vishnu_narayaneeyam_071.html", "c": 10, "k": "केशी तथा व्योमासुरवधम् Slaying of Kesi and Vyomasura यत्नेषु सर्वेष्वपि नावकेशी केशी स भोजेशितुरिष्टबन्धुः । त्वं सिन्धुजावाप्य इतीव मत्वा सम्प्राप्तवान्सिन्धुजवाजिरूपः"}, {"n": 72, "d": "७२", "t": "अक्रूरगोकुलयात्रा", "e": "Akrura's Journey to Gokula", "h": "rs_vishnu_narayaneeyam_072.html", "c": 12, "k": "अक्रूरगोकुलयात्रा Akrura's Journey to Gokula कंसोऽथ नारदगिरा व्रजवासिनं त्वा- माकर्ण्य दीर्णहृदयः स हि गान्दिनेयम् ।"}, {"n": 73, "d": "७३", "t": "श्रीकृष्णस्य मथुरायात्रा", "e": "The Lord Leaving for Mathura", "h": "rs_vishnu_narayaneeyam_073.html", "c": 10, "k": "श्रीकृष्णस्य मथुरायात्रा The Lord Leaving for Mathura निशमय्य तवाथ यानवार्तां भृशमार्ताः पशुपालबालिकास्ताः । किमिदं किमिदं कथन्न्वितीमाः समवेताः परिदेवितान्यकुर्वन्"}, {"n": 74, "d": "७४", "t": "भगवतः मथुरापुरीप्रवेशम्", "e": "Entry of the Lord into Mathura", "h": "rs_vishnu_narayaneeyam_074.html", "c": 10, "k": "भगवतः मथुरापुरीप्रवेशम् Entry of the Lord into Mathura सम्प्राप्तो मथुरां दिनार्धविगमे तत्रान्तरस्मिन्वस- न्नारामे विहिताशनः सखिजनैर्यातः पुरीमीक्षितुम् ।"}, {"n": 75, "d": "७५", "t": "कंसवधम्", "e": "Slaying of Kamsa", "h": "rs_vishnu_narayaneeyam_075.html", "c": 10, "k": "कंसवधम् Slaying of Kamsa प्रातः सन्त्रस्तभोजक्षितिपतिवचसा प्रस्तुते मल्लतूर्ये सङ्घे राज्ञां च मञ्चानभिययुषि गते नन्दगोपेऽपि हर्म्यम् ।"}, {"n": 76, "d": "७६", "t": "उद्धवदौत्यम्", "e": "Uddhava Sent as a Messenger to the Gopikas", "h": "rs_vishnu_narayaneeyam_076.html", "c": 11, "k": "उद्धवदौत्यम् Uddhava Sent as a Messenger to the Gopikas गत्वा सान्दीपनिमथ चतुष्षष्टिमात्रैरहोभिः सर्वज्ञस्त्वं सह मुसलिना सर्वविद्यां गृहीत्वा ।"}, {"n": 77, "d": "७७", "t": "जरासन्धादिभिः सह युद्धम्", "e": "Fight Against Jarasandha and Others", "h": "rs_vishnu_narayaneeyam_077.html", "c": 12, "k": "जरासन्धादिभिः सह युद्धम् Fight Against Jarasandha and Others सैरन्ध्र्यास्तदनु चिरं स्मरातुराया यातोऽभूः सललितमुद्धवेन सार्धम् ।"}, {"n": 78, "d": "७८", "t": "द्वारकावासः तथा रुक्मिणीसन्देशप्राप्तिः", "e": "Rukmini Swayamvaram", "h": "rs_vishnu_narayaneeyam_078.html", "c": 10, "k": "द्वारकावासः तथा रुक्मिणीसन्देशप्राप्तिः Rukmini Swayamvaram त्रिदशवर्धकिवर्धितकौशलं त्रिदशदत्तसमस्तविभूतिमत् । जलधिमध्यगतं त्वमभूषयो नवपुरं वपुरञ्चितरोचिषा"}, {"n": 79, "d": "७९", "t": "रुक्मिणीहरणं-विवाहम्", "e": "Rukmini Haranam and Kalyanam", "h": "rs_vishnu_narayaneeyam_079.html", "c": 12, "k": "रुक्मिणीहरणं-विवाहम् Rukmini Haranam and Kalyanam बलसमेतबलानुगतो भवान् पुरमगाहत भीष्मकमानितः । द्विजसुतं त्वदुपागमवादिनं धृतरसा तरसा प्रणनाम सा"}, {"n": 80, "d": "८०", "t": "स्यमन्तकोपाख्यानम्", "e": "Story of the Syamantaka Jewel", "h": "rs_vishnu_narayaneeyam_080.html", "c": 11, "k": "स्यमन्तकोपाख्यानम् Story of the Syamantaka Jewel सत्राजितस्त्वमथ लुब्धवदर्कलब्धं दिव्यं स्यमन्तकमणिं भगवन्नयाचीः ।"}, {"n": 81, "d": "८१", "t": "नरकासुरवधं तथा सुभद्राहरणम्", "e": "Slaying of Narakasura and Abduction of Subhadra", "h": "rs_vishnu_narayaneeyam_081.html", "c": 10, "k": "नरकासुरवधं तथा सुभद्राहरणम् Slaying of Narakasura and Abduction of Subhadra स्निग्धां मुग्धां सततमपि तां लालयन् सत्यभामां यातो भूयः सह खलु तया याज्ञसेनीविवाहम् ।"}, {"n": 82, "d": "८२", "t": "बाणासुरयुद्धं तथा नृगशापमोक्षम्", "e": "Fight with Bana - Deliverance of Nriga", "h": "rs_vishnu_narayaneeyam_082.html", "c": 10, "k": "बाणासुरयुद्धं तथा नृगशापमोक्षम् Fight with Bana - Deliverance of Nriga प्रद्युम्नो रौक्मिणेयः स खलु तव कला शम्बरेणाहृतस्तं हत्वा रत्या सहाप्तो निजपुरमहरद्रुक्मिकन्यां च धन्याम् ।"}, {"n": 83, "d": "८३", "t": "पौण्ड्रकवधं - द्निनिदवधम्", "e": "Slaying of Paundraka and Dvivida", "h": "rs_vishnu_narayaneeyam_083.html", "c": 10, "k": "पौण्ड्रकवधं - द्निनिदवधम् Slaying of Paundraka and Dvivida रामेऽथगोकुलगते प्रमदाप्रसक्ते हूतानुपेतयमुनादमने मदान्धे ।"}, {"n": 84, "d": "८४", "t": "समन्तपञ्चकतीर्थयात्रा । - बन्धुमित्रादि समागमम्", "e": "Pilgrimage to Samantapanchaka - Meeting with Relatives and Friends", "h": "rs_vishnu_narayaneeyam_084.html", "c": 11, "k": "समन्तपञ्चकतीर्थयात्रा । - बन्धुमित्रादि समागमम् Pilgrimage to Samantapanchaka - Meeting with Relatives and Friends क्वचिदथ तपनोपरागकाले पुरि निदधत्कृतवर्मकामसूनू । यदुकुलमहिलावृतः सुतीर्थं समुपगतोऽसि समन्तपञ्चकाख्यम्"}, {"n": 85, "d": "८५", "t": "जरासन्धवधं - शिशुपालवधम्", "e": "Slaying of Jarasandha and Shishupala", "h": "rs_vishnu_narayaneeyam_085.html", "c": 11, "k": "जरासन्धवधं - शिशुपालवधम् Slaying of Jarasandha and Shishupala ततो मगधभूमृता चिरनिरोधसङ्क्लेशितं शताष्टकयुतायुतद्वितयमीश भूमीभृताम् ।"}, {"n": 86, "d": "८६", "t": "साल्ववधम् - महाभारतयुद्धम्", "e": "Slaying of Salva - Battle of Mahabharata", "h": "rs_vishnu_narayaneeyam_086.html", "c": 11, "k": "साल्ववधम् - महाभारतयुद्धम् Slaying of Salva - Battle of Mahabharata साल्वो भैष्मीविवाहे यदुबलविजितश्चन्द्रचूडाद्विमानं विन्दन्सौभं स मायी त्वयि वसति कुरूंस्त्वत्पुरीमभ्यभाङ्क्षीत् ।"}, {"n": 87, "d": "८७", "t": "कुचेलोपाख्यानम्", "e": "Kuchela Episode", "h": "rs_vishnu_narayaneeyam_087.html", "c": 10, "k": "कुचेलोपाख्यानम् Kuchela Episode कुचेलनामा भवतः सतीर्थ्यतां गतः स सान्दीपनिमन्दिरे द्विजः । त्वदेकरागेण धनादिनिःस्पृहो दिनानि निन्ये प्रशमी गृहाश्रमी"}, {"n": 88, "d": "८८", "t": "सन्तानगोपालम्", "e": "Episode of Santana Gopalam", "h": "rs_vishnu_narayaneeyam_088.html", "c": 12, "k": "सन्तानगोपालम् Episode of Santana Gopalam प्रागेवाचार्यपुत्राहृतिनिशमनया स्वीयषट्सूनुवीक्षां काङ्क्षन्त्या मातुरुक्त्या सुतलभुवि बलिं प्राप्य तेनार्चितस्त्वम् ।"}, {"n": 89, "d": "८९", "t": "वृकासुरवधं - भृगुपरीक्षणम्", "e": "Slaying of Vrikasura - Test by Bhrigu", "h": "rs_vishnu_narayaneeyam_089.html", "c": 10, "k": "वृकासुरवधं - भृगुपरीक्षणम् Slaying of Vrikasura - Test by Bhrigu रमाजाने जाने यदिह तव भक्तेषु विभवो न सद्यः सम्पद्यस्तदिह मदकृत्त्वादशमिनाम् ।"}, {"n": 90, "d": "९०", "t": "विष्णुमहत्तत्त्वस्थापनम्", "e": "Establishment of Greatness of Vishnu", "h": "rs_vishnu_narayaneeyam_090.html", "c": 11, "k": "विष्णुमहत्तत्त्वस्थापनम् Establishment of Greatness of Vishnu वृकभृगुसुनिमोहिन्यम्बरीषादिवृत्ते- ष्वयि तव हि महत्त्वं सर्वशर्वादिजैत्रम् ।"}, {"n": 91, "d": "९१", "t": "भक्तिमहत्त्वम्", "e": "Greatness of Devotion", "h": "rs_vishnu_narayaneeyam_091.html", "c": 10, "k": "भक्तिमहत्त्वम् Greatness of Devotion श्रीकृष्ण त्वत्पदोपासनमभयतमं बद्धमिथ्यार्थदृष्टे- र्मर्त्यस्यार्तस्य मन्ये व्यपसरति भयं येन सर्वात्मनैव ।"}, {"n": 92, "d": "९२", "t": "कर्ममिश्रभक्तिः", "e": "Bhakti Combined with Karma", "h": "rs_vishnu_narayaneeyam_092.html", "c": 10, "k": "कर्ममिश्रभक्तिः Bhakti Combined with Karma वैदैस्सर्वाणि कर्माण्यफलपरतया वर्णितानीति बुद्ध्वा तानि त्वय्यर्पितान्येव हि समनुचरन् यानि नैष्कर्म्यमीश ।"}, {"n": 93, "d": "९३", "t": "पञ्चविंशति गुरवः", "e": "Lessons from 25 Gurus", "h": "rs_vishnu_narayaneeyam_093.html", "c": 10, "k": "पञ्चविंशति गुरवः Lessons from 25 Gurus बन्धुस्नेहं विजह्यां तव हि करुणया त्वय्युपावेशितात्मा सर्वं त्यक्त्वा चरेयं सकलमपि जगद्वीक्ष्य मायाविलासम् ।"}, {"n": 94, "d": "९४", "t": "तत्त्वज्ञानोत्पत्तिः", "e": "Means of Enlightenment", "h": "rs_vishnu_narayaneeyam_094.html", "c": 10, "k": "तत्त्वज्ञानोत्पत्तिः Means of Enlightenment शुद्धा निष्कामधर्मैः प्रवरगुरुगिरा तत्स्वरूपं परं ते शुद्धं देहेन्द्रियादिव्यपगतमखिलव्याप्तमावेदयन्ते ।"}, {"n": 95, "d": "९५", "t": "ध्यानयोगः - मोक्षप्राप्तिमार्गः", "e": "Yoga of Meditation - Means of Liberation", "h": "rs_vishnu_narayaneeyam_095.html", "c": 10, "k": "ध्यानयोगः - मोक्षप्राप्तिमार्गः Yoga of Meditation - Means of Liberation आदौ हैरण्यगर्भीं तनुमविकलजीवात्मिकामास्थितस्त्वं जीवत्वं प्राप्य मायागुणगणखचितो वर्तसे विश्वयोने ।"}, {"n": 96, "d": "९६", "t": "भगवद्विभूतयः तथा ज्ञानकर्मभक्तियोगाः", "e": "Glories of the Lord and Jnana-Karma-Bhakti Yogas", "h": "rs_vishnu_narayaneeyam_096.html", "c": 10, "k": "भगवद्विभूतयः तथा ज्ञानकर्मभक्तियोगाः Glories of the Lord and Jnana-Karma-Bhakti Yogas त्वं हि ब्रह्मैव साक्षात् परमुरुमहिमन्नक्षराणामकार- स्तारो मन्त्रेषु राज्ञां मनुरसि मुनिषु त्वं भृगुर्नारदोऽपि ।"}, {"n": 97, "d": "९७", "t": "उत्तमभक्तिप्रार्थना", "e": "Prayer for Supreme Devotion", "h": "rs_vishnu_narayaneeyam_097.html", "c": 10, "k": "उत्तमभक्तिप्रार्थना Prayer for Supreme Devotion त्रैगुण्याद्भिन्नरूपं भवति हि भुवने हीनमध्योत्तमं यत्- ज्ञानं श्रद्धा च कर्ता वसतिरपि सुखं कर्म चाहारभेदाः ।"}, {"n": 98, "d": "९८", "t": "निष्कलब्रह्मोपासनम्", "e": "Meditation on Nirguna Brahman", "h": "rs_vishnu_narayaneeyam_098.html", "c": 11, "k": "निष्कलब्रह्मोपासनम् Meditation on Nirguna Brahman यस्मिन्नेतद्विभातं यत इदमभवद्येन चेदं य एत- द्योऽस्मादुत्तीर्णरूपः खलु सकलमिदं भासितं यस्य भासा ।"}, {"n": 99, "d": "९९", "t": "वेदमन्त्रमूलात्मका विष्णुस्तुतिः", "e": "Praise of the Glory of the Lord", "h": "rs_vishnu_narayaneeyam_099.html", "c": 10, "k": "वेदमन्त्रमूलात्मका विष्णुस्तुतिः Praise of the Glory of the Lord विष्णोर्वीर्याणि को वा कथयतु धरणेः कश्च रेणून्मिमीते यस्यैवाङ्घ्रित्रयेण त्रिजगदभिमितं मोदते पूर्णसम्पत् ।"}, {"n": 100, "d": "१००", "t": "भगवतः केशादिपादवर्णनम्", "e": "Description of the Vision of the Lord", "h": "rs_vishnu_narayaneeyam_100.html", "c": 11, "k": "भगवतः केशादिपादवर्णनम् Description of the Vision of the Lord अग्रे पश्यामि तेजो निबिडतरकलायावलीलोभनीयं पीयूषाप्लावितोऽहं तदनु तदुदरे दिव्यकैशोरवेषम् ।"}];
+
+var UNIT = 'தசகம்';
+var STORE_KEY = 'nyView';
+var RANGES = [];
+for (var i = 0; i < 10; i++) RANGES.push({ lo: i * 10 + 1, hi: i * 10 + 10 });
+
+var DEV = '\u0966\u0967\u0968\u0969\u096a\u096b\u096c\u096d\u096e\u096f';
+function devNum(n) {
+  return String(n).split('').map(function (c) { return DEV[+c]; }).join('');
+}
+
+/* Search folds both the Devanagari (via RS) and the Latin gist to a loose
+   key, so "gajendra", "gajeendra" and கஜேந்த்ர all find the same dashaka. */
+function fold(s) {
+  return String(s).toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]/g, '')
+    .replace(/aa|ii|uu|ee|oo/g, function (m) { return m[0]; })
+    .replace(/kh|gh|ch|jh|th|dh|ph|bh/g, function (m) { return m[0]; })
+    .replace(/sh|ss/g, 's').replace(/nn|ng|ny/g, 'n')
+    .replace(/v/g, 'b').replace(/w/g, 'b')
+    .replace(/(.)\1+/g, '$1');
+}
+
+var view = { kind: 'all', value: null };
+var input = document.getElementById('searchInput');
+var clearBtn = document.getElementById('clearSearch');
+var listEl = document.getElementById('list');
+var countEl = document.getElementById('count');
+var emptyEl = document.getElementById('empty');
+var chipWrap = document.getElementById('letterChips');
+
+DASHAKAS.forEach(function (r) {
+  r.fk = fold(RS.convertName(r.k, 'en') + ' ' + r.k + ' ' + r.e);
+});
+
+function chip(label, onClick, isOn, skip) {
+  var b = document.createElement('button');
+  b.className = 'chip' + (isOn ? ' on' : '');
+  b.textContent = label;
+  b.onclick = onClick;
+  if (skip) b.setAttribute('data-rs-skip', '');
+  return b;
+}
+
+function buildChips() {
+  chipWrap.innerHTML = '';
+  var lang = RS.getLang();
+  chipWrap.appendChild(chip(RS.t('all') + ' \u00b7 1 \u2013 100',
+    function () { setView('all', null); }, view.kind === 'all', true));
+  RANGES.forEach(function (r, i) {
+    chipWrap.appendChild(chip(r.lo + ' \u2013 ' + r.hi,
+      function () { setView('range', i); }, view.kind === 'range' && view.value === i, true));
+  });
+  RS.groupChips(chipWrap, 0);
+  RS.translitTree(chipWrap);
+}
+
+function setView(kind, value) {
+  view = { kind: kind, value: value };
+  input.value = '';
+  clearBtn.style.display = 'none';
+  buildChips();
+  draw();
+  window.scrollTo(0, 0);
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(view)); } catch (e) {}
+}
+
+function rowFor(r) {
+  var li = document.createElement('li');
+  var a = document.createElement('a');
+  a.href = r.h;
+  var n = document.createElement('span');
+  n.className = 'num';
+  n.textContent = r.n;
+  var t = document.createElement('span');
+  t.className = 'ttl';
+  t.textContent = r.t;
+  if (r.e) {
+    var g = document.createElement('span');
+    g.className = 'gist';
+    g.textContent = r.e;
+    g.setAttribute('data-rs-skip', '');
+    t.appendChild(g);
+  }
+  var c = document.createElement('span');
+  c.className = 'vc';
+  c.textContent = r.c;
+  a.appendChild(n); a.appendChild(t); a.appendChild(c);
+  li.appendChild(a);
+  if (RS.fav) RS.fav.decorate(li, r.h, r.t, r.n);
+  return li;
+}
+
+function draw(subset) {
+  var rows = subset;
+  if (!rows) {
+    if (view.kind === 'range') {
+      var r = RANGES[view.value];
+      rows = DASHAKAS.filter(function (d) { return d.n >= r.lo && d.n <= r.hi; });
+    } else {
+      rows = DASHAKAS;
+    }
+  }
+  listEl.innerHTML = '';
+  var frag = document.createDocumentFragment();
+  rows.forEach(function (d) { frag.appendChild(rowFor(d)); });
+  RS.fill(listEl, frag);
+  countEl.textContent = rows.length + ' ' + UNIT;
+  RS.translitTree(countEl);
+  RS.translitTree(emptyEl);
+  emptyEl.style.display = rows.length ? 'none' : 'block';
+}
+
+function runSearch() {
+  var q = input.value.trim();
+  clearBtn.style.display = q ? 'block' : 'none';
+  if (!q) { draw(); return; }
+  var n = parseInt(q.replace(/[^0-9]/g, ''), 10);
+  var fq = fold(q);
+  var hits = DASHAKAS.filter(function (d) {
+    if (n && d.n === n) return true;
+    if (fq && d.fk.indexOf(fq) !== -1) return true;
+    return d.k.indexOf(q) !== -1 || d.t.indexOf(q) !== -1;
+  });
+  draw(hits);
+}
+
+function clearSearch() { input.value = ''; runSearch(); input.focus(); }
+input.addEventListener('input', runSearch);
+
+try {
+  var saved = JSON.parse(localStorage.getItem(STORE_KEY));
+  if (saved && saved.kind) view = saved;
+} catch (e) {}
+
+buildChips();
+draw();
+RS.mount({ picker: '.header', onChange: function () {
+  buildChips();
+  RS.apply();
+  if (input.value.trim()) runSearch(); else draw();
+}});
+</script>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('.dh-tabs a, .dh-icons a');
+  if (!a) return;
+  e.preventDefault();
+  if (a.classList.contains('on')) return;
+  var t = a.getAttribute('data-tab'), href = a.getAttribute('href');
+  if (href.indexOf('home.html') === 0) { try { localStorage.setItem(a.getAttribute('data-key'), t); } catch (x) {} }
+  location.replace(href);
+});
+</script>
+</body>
+</html>

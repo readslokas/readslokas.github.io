@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<style id="rsHold">html.rs-hold body{visibility:hidden}
+  .dh-tabs a { display: inline-flex; align-items: center; padding: 7px 14px; border: 1.5px solid #8B0000; border-radius: 999px; font-size: 14px; font-weight: 600; color: #8B0000; text-decoration: none; background: rgba(255,250,240,0.6); }
+  .dh-tabs a.on { background: #8B0000; color: #fffaf0; }
+  .dh-tabs { display: flex; flex-wrap: wrap; gap: 8px; padding: 2px 16px 10px; }
+  .dh-icons { display: flex; gap: 14px; overflow-x: auto; padding: 8px 16px 10px; scrollbar-width: none; }
+  .dh-icons::-webkit-scrollbar { display: none; }
+  .dh-icons a { flex: 0 0 auto; width: 104px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-decoration: none; color: #8B0000; font-size: 11px; font-weight: 600; line-height: 1.4; text-align: center; opacity: .8; overflow-wrap: anywhere; }
+  .dh-icons .tabthumb { display: block; width: 52px; height: 52px; border-radius: 50%; overflow: hidden; border: 2px solid #8B0000; background: #fffaf0; }
+  .dh-icons .tabthumb svg { display: block; width: 100%; height: 100%; }
+  .header .hd-deity { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
+  .header .dh-thumb { flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; overflow: hidden; border: 2px solid #dbbf79; background: #fffaf0; display: block; }
+  .header .dh-thumb svg { display: block; width: 100%; height: 100%; }
+  .header .dh-name { font-size: clamp(14px, 4.6vw, 18px); font-weight: 700; color: #dbbf79; line-height: 1.15; min-width: 0; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .header .rs-lang { padding: 5px 22px 5px 10px; flex: 0 0 auto; }
+  .hasdeity .header h1, .hasdeity .header .home-link, .hasdeity .rs-nav button:last-child { display: none; }
+  .hasdeity .rs-nav button { width: 38px; height: 38px; font-size: 24px; }
+  .hasdeity .header { padding-top: 5px; padding-bottom: 5px; }
+</style><script>document.documentElement.classList.add("rs-hold");setTimeout(function(){document.documentElement.classList.remove("rs-hold")},2500)</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>திருவாசகம்</title>
+<style>
+  * { -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background-image: radial-gradient( ellipse farthest-corner at 4px 4px , #D1AA49, #D1AA49 50%, #dbbf79 50%);
+    background-size: 4px 4px;
+    font-family: 'Noto Sans Tamil', 'Tiro Tamil', sans-serif;
+    color: #8B0000;
+    padding-bottom: 28px;
+    box-sizing: border-box;
+    overflow-x: hidden;
+  }
+
+  .header {
+    background-color: #8B0000;
+    color: #dbbf79;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  }
+  .header h1 {
+    margin: 0; flex: 1;
+    font-weight: 600;
+    font-size: clamp(15px, 4.6vw, 22px);
+    line-height: 1.08;
+  }
+  .home-link {
+    flex: 0 0 auto;
+    display: flex; align-items: center; justify-content: center;
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: #dbbf79;
+    text-decoration: none;
+    font-size: 19px;
+  }
+
+  .search-wrap { padding: 14px 14px 6px; }
+  .search-box {
+    position: relative; display: flex; align-items: center;
+    background: #fffaf0; border: 2px solid #8B0000;
+    border-radius: 999px; padding: 2px 6px 2px 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.15) inset;
+  }
+  .search-box svg { flex: 0 0 auto; width: 18px; height: 18px; opacity: 0.7; }
+  #searchInput {
+    flex: 1; border: none; outline: none; background: transparent;
+    font-size: 16px; padding: 10px 8px; color: #5a1a1a;
+    font-family: inherit; min-width: 0;
+  }
+  #searchInput::placeholder { color: #b08a5a; }
+  #clearSearch {
+    display: none; border: none; background: #8B0000; color: #dbbf79;
+    width: 26px; height: 26px; border-radius: 50%;
+    font-size: 15px; line-height: 1; cursor: pointer; flex: 0 0 auto;
+  }
+
+  .chips {
+    display: block;
+    padding: 7px 0 0;
+  }
+  .chiprow { display: flex; flex-wrap: nowrap; gap: 5px; overflow-x: auto; padding: 0 12px 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .chiprow::-webkit-scrollbar { display: none; }
+  .chiprow .chip { flex: 0 0 auto; white-space: nowrap; }
+  .chip {
+    display: inline-block;
+    background: #fffaf0;
+    border: 1.5px solid #8B0000;
+    border-radius: 999px;
+    color: #8B0000;
+    font-size: 12.5px;
+    line-height: 1.15;
+    padding: 4px 9px;
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.10);
+  }
+  .chip:active { transform: scale(0.97); }
+  .chip.on {
+    background: #8B0000;
+    border-color: #8B0000;
+    color: #dbbf79;
+    font-weight: 700;
+  }
+
+  .count {
+    padding: 10px 16px 0;
+    font-size: 13px;
+    color: #6b3a1a;
+  }
+
+  #list { list-style: none; margin: 0; padding: 4px 14px 0; }
+  #list li { border-bottom: 1px solid rgba(139,0,0,0.15); }
+  #list a {
+    display: flex; gap: 9px; align-items: baseline;
+    padding: 10px 4px; text-decoration: none; color: #8B0000;
+    font-size: 1.05em;
+  }
+  #list a:active { background: rgba(139,0,0,0.06); }
+  .num {
+    flex: 0 0 auto; min-width: 2.6em;
+    font-size: 0.8em; color: #a06a2f;
+  }
+  .ttl { flex: 1; line-height: 1.35; }
+  .venue { display: block; font-size: 0.72em; color: #a06a2f; margin-top: 2px; }
+  .vhead {
+    padding: 12px 4px 5px; margin-top: 4px;
+    font-size: 1.02em; font-weight: 700; color: #8B0000;
+    border-bottom: 1px solid rgba(139,0,0,0.28);
+  }
+  #empty { display: none; padding: 18px 6px; color: #6b3a1a; }
+  #list > li { content-visibility: auto; contain-intrinsic-size: auto 52px; }
+
+</style>
+<style id="rs-compact">
+  /* compact, always-visible header + search */
+  .header { position: sticky; top: 0; z-index: 30; padding: 4px 10px; gap: 8px; }
+  .header h1 { font-size: clamp(14px, 4.2vw, 18px); }
+  .menu-btn { width: 32px; height: 32px; gap: 4px; }
+  .menu-btn span { width: 20px; height: 2.5px; }
+  .home-link { width: 30px; height: 30px; font-size: 16px; }
+  .header .rs-lang { font-size: 12px; padding: 3px 22px 3px 10px; background-position: right 8px center; }
+  .search-wrap {
+    position: sticky; top: var(--rs-hdr-h, 38px); z-index: 29;
+    padding: 5px 10px 5px;
+    background-color: #dbbf79;
+    background-image: radial-gradient(ellipse farthest-corner at 4px 4px, #D1AA49, #D1AA49 50%, #dbbf79 50%);
+    background-size: 4px 4px;
+    box-shadow: 0 2px 3px rgba(0,0,0,0.08);
+  }
+  .search-box { padding: 0 4px 0 12px; border-width: 1.5px; }
+  .search-box svg { width: 15px; height: 15px; }
+  #searchInput { padding: 6px 6px; font-size: 15px; }
+  #clearSearch { width: 22px; height: 22px; font-size: 13px; }
+</style>
+<script>
+  (function () {
+    // The search bar sticks just under the header, so it needs the header's
+    // exact height. That height changes after load (script switch, the
+    // picker being added, fonts arriving, a title wrapping), so watch the
+    // header itself rather than measuring once. Use the fractional height:
+    // a rounded-down value let the search bar slide a little under it.
+    var watched = null;
+    function setH() {
+      var h = document.querySelector('.header');
+      if (!h) return;
+      var px = Math.ceil(h.getBoundingClientRect().height * 100) / 100;
+      document.documentElement.style.setProperty('--rs-hdr-h', px + 'px');
+      if (!watched && window.ResizeObserver) {
+        watched = new ResizeObserver(setH);
+        watched.observe(h);
+      }
+    }
+    window.addEventListener('load', setH);
+    window.addEventListener('resize', setH);
+    document.addEventListener('DOMContentLoaded', setH);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(setH);
+  })();
+</script>
+</head>
+<body class="hasdeity" data-up="home.html#view-cat2">
+
+  <div class="header">
+    <span class="hd-deity"><span class="dh-thumb"><svg class="ic vis" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Shiva"><defs><radialGradient id="svBg" cx="50%" cy="34%" r="72%"><stop offset="0" stop-color="#FBEFC8"/><stop offset="1" stop-color="#D9B25A"/></radialGradient></defs><rect width="64" height="64" fill="url(#svBg)"/><path d="M40 6a8 8 0 1 0 6 12 6.5 6.5 0 1 1-6-12z" fill="#FFF3C4" stroke="#E0A526" stroke-width="1"/><g class="ic-drop"><path d="M32 8c2 3 3 4.6 3 6a3 3 0 0 1-6 0c0-1.4 1-3 3-6z" fill="#3E8EDB"/></g><path d="M24 44V30a8 8 0 0 1 16 0v14z" fill="#3B3B46" stroke="#1E1E26" stroke-width="1.2"/><path d="M26.5 32h11M26 35h12M26.5 38h11" stroke="#F2F2F2" stroke-width="1.3" stroke-linecap="round"/><circle cx="32" cy="35" r="1.4" fill="#C8102E"/><path d="M12 46h40l-3 5H15z" fill="#6A6A76" stroke="#1E1E26" stroke-width="1"/><path d="M50 48.5h8" stroke="#6A6A76" stroke-width="3" stroke-linecap="round"/><path d="M16 51h32l-2 6H18z" fill="#4E4E5A"/><path d="M20 44c-2-3 0-6 3-5M44 44c2-3 0-6-3-5" fill="none" stroke="#2F8A3A" stroke-width="2"/><path d="M18 40l3-2 1 3zM46 40l-3-2-1 3z" fill="#3FA34D"/></svg></span><span class="dh-name">சிவபெருமான்</span></span>
+    <h1>திருவாசகம்</h1>
+    <a class="home-link" href="home.html" aria-label="முகப்பு">&#127968;</a>
+  </div>
+
+  <div class="search-wrap">
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#8B0000" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input id="searchInput" type="text" placeholder="திருவாசகம் தேட..." autocomplete="off">
+      <button id="clearSearch" onclick="clearSearch()">&times;</button>
+    </div>
+  </div>
+
+
+  <div class="dh-wrap">
+    <div class="dh-tabs"><a href="home.html#view-cat2" data-tab="main" data-key="rsTab_cat2"><span class="lbl" data-rs-ui="tabGeneral">பொது</span></a><a href="thevaram.html" data-tab="thv" data-key="rsTab_cat2"><span class="lbl">தேவாரம்</span></a><a class="on" href="#" data-tab="tvs" data-key="rsTab_cat2"><span class="lbl">திருவாசகம்</span></a></div>
+  </div>
+
+  <div class="chips" id="letterChips"></div>
+
+  <div class="count" id="count"></div>
+  <ul id="list"></ul>
+  <div id="empty">பொருந்தும் பதிகம் இல்லை</div>
+
+<script src="translit.js"></script>
+<script src="names.js"></script>
+<script src="langswitch.js"></script>
+<script src="navbar.js"></script>
+<script src="favorites.js"></script>
+<script src="lists.js"></script>
+<script>
+var SONGS = [{"n": 1, "t": "சிவபுராணம்", "h": "sivapuraanam.html", "v": "", "g": "ச - தோ", "k": "சிவபுராணம் சிவபுராணம் நமச்சிவாய வாழ்க நாதன் தாள் வாழ்க"}, {"n": 2, "t": "கீர்த்தித் திரு அகவல்", "h": "kiirththith_thiru_akaval.html", "v": "", "g": "க - கோ", "k": "கீர்த்தித் திரு அகவல் கீர்த்தித் திரு அகவல் தில்லை மூதூர் ஆடிய திருவடி"}, {"n": 3, "t": "திருவண்டப்பகுதி", "h": "thiruvantappakuthi.html", "v": "", "g": "ச - தோ", "k": "திருவண்டப்பகுதி திருவண்டப் பகுதி அண்டப் பகுதியின் உண்டைப் பிறக்கம்"}, {"n": 4, "t": "போற்றித்திருவகவல்", "h": "poorriththiruvakaval.html", "v": "", "g": "ந - போ", "k": "போற்றித்திருவகவல் போற்றித்திருவகவல் நான்முகன் முதலா வானவர் தொழுது எழ"}, {"n": 5, "t": "திருச்சதகம்", "h": "thirussathakam.html", "v": "", "g": "ச - தோ", "k": "திருச்சதகம் திருச்சதகம் 1 மெய் உணர்தல்"}, {"n": 6, "t": "நீத்தல் விண்ணப்பம்", "h": "niiththal_vinnappam.html", "v": "", "g": "ந - போ", "k": "நீத்தல் விண்ணப்பம் நீத்தல் விண்ணப்பம் கடையவ னேனைக் கருணையி னாற்கலந் தாண்டுகொண்ட"}, {"n": 7, "t": "திருவெம்பாவை", "h": "thiruvempaavai.html", "v": "", "g": "ச - தோ", "k": "திருவெம்பாவை திருவெம்பாவை ஆதியும் அந்தமும் இல்லா அரும்பெருஞ்"}, {"n": 8, "t": "திருவம்மானை", "h": "thiruvammaanai.html", "v": "", "g": "ச - தோ", "k": "திருவம்மானை திருஅம்மானை செங்கண் நெடுமாலுஞ் சென்றிடந்துங் காண்பரிய"}, {"n": 9, "t": "திருப்பொற் சுண்ணம்", "h": "thiruppor_sunnam.html", "v": "", "g": "ச - தோ", "k": "திருப்பொற் சுண்ணம் திருப்பொற் சுண்ணம முத்துநல் தாழம்பூ மாலைதூக்கி"}, {"n": 10, "t": "திருக்கோத்தும்பி", "h": "thirukkooththumpi.html", "v": "", "g": "ச - தோ", "k": "திருக்கோத்தும்பி திருக்கோத்தும்பி பூவேறு கோனும் புரந்தரனும் பொற்பமைந்த"}, {"n": 11, "t": "திருத்தெள்ளேணம்", "h": "thiruththelleenam.html", "v": "", "g": "ச - தோ", "k": "திருத்தெள்ளேணம் திருத்தெள்ளேணம் திருமாலும் பன்றியாய்ச் சென்றுணராத் திருவடியை"}, {"n": 12, "t": "திருச்சாழல்", "h": "thirussaazhal.html", "v": "", "g": "ச - தோ", "k": "திருச்சாழல் திருச்சாழல் பூசுவதும் வெண்ணீறு"}, {"n": 13, "t": "திருப்பூவல்லி", "h": "thiruppuuvalli.html", "v": "", "g": "ச - தோ", "k": "திருப்பூவல்லி திருப்பூவல்லி இணையார் திருவடி என்தலைமேல் வைத்தலுமே"}, {"n": 14, "t": "திருவுந்தியார்", "h": "thiruvunthiyaar.html", "v": "", "g": "ச - தோ", "k": "திருவுந்தியார் திருஉந்தியார் வளைந்தது வில்லு விளைந்தது பூசல்"}, {"n": 15, "t": "திருத்தோள் நோக்கம்", "h": "thiruththool_nookkam.html", "v": "", "g": "ச - தோ", "k": "திருத்தோள் நோக்கம் திருத்தோள் நோக்கம் பூத்தாரும் பொய்கைப் புனலிதுவே எனக்கருதிப்"}, {"n": 16, "t": "திருப்பொன்னூசல்", "h": "thirupponnuusal.html", "v": "", "g": "ச - தோ", "k": "திருப்பொன்னூசல் திருப்பொன்னூசல் சீரார் பவளங்கால் முத்தங் கயிறாக"}, {"n": 17, "t": "அன்னைப்பத்து", "h": "annaippaththu.html", "v": "", "g": "அ - ஓ", "k": "அன்னைப்பத்து அன்னைப் பத்து வேத மொழியர்வெண் ணீற்றர்செம் மேனியர்"}, {"n": 18, "t": "குயிற்பத்து", "h": "kuyirpaththu.html", "v": "", "g": "க - கோ", "k": "குயிற்பத்து குயிற்பத்து கீதம் இனிய குயிலே! கேட்டியேல், எங்கள் பெருமான்"}, {"n": 19, "t": "திருத்தசாங்கம்", "h": "thiruththasaangkam.html", "v": "", "g": "ச - தோ", "k": "திருத்தசாங்கம் திருத்தசாங்கம் ஏரார் இளங்கிளியே எங்கள் பெருந்துறைக்கோன்"}, {"n": 20, "t": "திருப்பள்ளியெழுச்சி", "h": "thiruppalliyezhussi.html", "v": "", "g": "ச - தோ", "k": "திருப்பள்ளியெழுச்சி திருப்பள்ளியெழுச்சி போற்றி ! என்வாழ் முதல் ஆகிய பொருளே! புலர்ந்தது ; பூங்கழற் கிணைதுணை மலர்கொண்டு"}, {"n": 21, "t": "கோயில் மூத்த திருப்பதிகம்", "h": "kooyil_muuththa_thiruppathikam.html", "v": "", "g": "க - கோ", "k": "கோயில் மூத்த திருப்பதிகம் கோயில் மூத்த திருப்பதிகம் உடையாள் உன்தன் நடுவிருக்கும் உடையாள் நடுவுள் நீயிருத்தி"}, {"n": 22, "t": "கோயில் திருப்பதிகம்", "h": "kooyil_thiruppathikam.html", "v": "", "g": "க - கோ", "k": "கோயில் திருப்பதிகம் கோயில் திருப்பதிகம் மாறிநின்றென்னை மயக்கிடும் வஞ்சப்"}, {"n": 23, "t": "செத்திலாப் பத்து", "h": "seththilaap_paththu.html", "v": "", "g": "ச - தோ", "k": "செத்திலாப் பத்து செத்திலாப் பத்து பொய்யனேன் அகம்நெகப் புகுந்தமுதூறும்"}, {"n": 24, "t": "அடைக்கலப் பத்து", "h": "ataikkalap_paththu.html", "v": "", "g": "அ - ஓ", "k": "அடைக்கலப் பத்து அடைக்கலப் பத்து செழுக்கமலத் திரளனநின் சேவடி சேர்ந்தமைந்த"}, {"n": 25, "t": "ஆசைப்பத்து", "h": "aasaippaththu.html", "v": "", "g": "அ - ஓ", "k": "ஆசைப்பத்து ஆசைப்பத்து கருடக்கொடியோன் காணமாட்டாக் கழற்சே வடியென்னும்"}, {"n": 26, "t": "அதிசயப் பத்து", "h": "athisayap_paththu.html", "v": "", "g": "அ - ஓ", "k": "அதிசயப் பத்து அதிசயப் பத்து வைப்பு மாடென்றும் மாணிக்கத் தொளியென்றும் மனத்திடை உருகாதே"}, {"n": 27, "t": "புணர்ச்சிப்பத்து", "h": "punarssippaththu.html", "v": "", "g": "ந - போ", "k": "புணர்ச்சிப்பத்து புணர்ச்சிப்பத்து சுடர்பொற்குன்றைத் தோளாமுத்தை வாளா தொழும்பு கந்து"}, {"n": 28, "t": "வாழாப்பத்து", "h": "vaazhaappaththu.html", "v": "", "g": "ம - வே", "k": "வாழாப்பத்து வாழாப்பத்து பாரொடு விண்ணாய்ப் பரந்த எம்பரனே பற்றுநான் மற்றிலேன் கண்டாய்"}, {"n": 29, "t": "அருட்பத்து", "h": "arutpaththu.html", "v": "", "g": "அ - ஓ", "k": "அருட்பத்து அருட்பத்து சோதியே சுடரே சூழொளி விளக்கே"}, {"n": 30, "t": "திருக்கழுக்குன்றப்பதிகம்", "h": "thirukkazhukkunrappathikam.html", "v": "", "g": "ச - தோ", "k": "திருக்கழுக்குன்றப்பதிகம் திருக்கழுக்குன்றப் பதிகம் பிணக்கிலாத பெருந்துறைப்பெரு மான் உன்நாமங்கள் பேசுவார்க்"}, {"n": 31, "t": "கண்ட பத்து", "h": "kanta_paththu.html", "v": "", "g": "க - கோ", "k": "கண்ட பத்து கண்டபத்து இந்திரிய வயமயங்கி இறப்பதற்கே காரணமாய்"}, {"n": 32, "t": "பிரார்த்தனைப் பத்து", "h": "piraarththanaip_paththu.html", "v": "", "g": "ந - போ", "k": "பிரார்த்தனைப் பத்து பிரார்த்தனைப் பத்து கலந்து நின்னடி யாரோ டன்று வாளா களித்திருந்தேன்"}, {"n": 33, "t": "குழைத்த பத்து", "h": "kuzhaiththa_paththu.html", "v": "", "g": "க - கோ", "k": "குழைத்த பத்து குழைத்த பத்து குழைத்தால் பண்டைக் கொடுவினைநோய்"}, {"n": 34, "t": "உயிருண்ணிப்பத்து", "h": "uyirunnippaththu.html", "v": "", "g": "அ - ஓ", "k": "உயிருண்ணிப்பத்து உயிருண்ணிப்பத்து பைந்நாப் பட அரவேரல்குல் உமைபாகம் தாய் என்"}, {"n": 35, "t": "அச்சப்பத்து", "h": "assappaththu.html", "v": "", "g": "அ - ஓ", "k": "அச்சப்பத்து அச்சப்பத்து புற்றில் வாள் அரவும் அஞ்சேன்; பொய்யர் தம் மெய்யும் அஞ்சேன்;"}, {"n": 36, "t": "திருப்பாண்டிப்பதிகம்", "h": "thiruppaantippathikam.html", "v": "", "g": "ச - தோ", "k": "திருப்பாண்டிப்பதிகம் திருப்பாண்டிப் பதிகம் பரு வரை மங்கை தன் பங்கரை, பாண்டியற்கு ஆர் அமுது ஆம்"}, {"n": 37, "t": "பிடித்த பத்து", "h": "pitiththa_paththu.html", "v": "", "g": "ந - போ", "k": "பிடித்த பத்து பிடித்த பத்து உம்பர்கட்கு அரசே! ஒழிவு அற நிறைந்த யோகமே! ஊத்தையேன் தனக்கு"}, {"n": 38, "t": "திருவேசறவு", "h": "thiruveesaravu.html", "v": "", "g": "ச - தோ", "k": "திருவேசறவு திருவேசறவு இரும்புதரு மனத்தேனை ஈர்த்தீர்த்தென் என்புருக்கிக்"}, {"n": 39, "t": "திருப்புலம்பல்", "h": "thiruppulampal.html", "v": "", "g": "ச - தோ", "k": "திருப்புலம்பல் திருப்புலம்பல் பூங்கமலத் தயனெடுமால் அறியாத நெறியானே"}, {"n": 40, "t": "குலாப்பத்து", "h": "kulaappaththu.html", "v": "", "g": "க - கோ", "k": "குலாப்பத்து குலாப் பத்து ஓடுங் கவந்தியுமே உறவென்றிட் டுள்கசிந்து"}, {"n": 41, "t": "அற்புதப் பத்து", "h": "arputhap_paththu.html", "v": "", "g": "அ - ஓ", "k": "அற்புதப் பத்து அற்புதப்பத்து மைய லாய்இந்த மண்ணிடை வாழ்வெனும் ஆழியு ளகப்பட்டுத்"}, {"n": 42, "t": "சென்னிப் பத்து", "h": "sennip_paththu.html", "v": "", "g": "ச - தோ", "k": "சென்னிப் பத்து சென்னிப்பத்து தேவ தேவன்மெய்ச் சேவகன் தென்பெ ருந்துறை நாயகன்"}, {"n": 43, "t": "திருவார்த்தை", "h": "thiruvaarththai.html", "v": "", "g": "ச - தோ", "k": "திருவார்த்தை திருவார்த்தை மாதிவர் பாகன் மறைபயின்ற வாசகன் மாமலர் மேயசோதி"}, {"n": 44, "t": "எண்ணப் பதிகம்", "h": "ennap_pathikam.html", "v": "", "g": "அ - ஓ", "k": "எண்ணப் பதிகம் எண்ணப்பதிகம் பாருரு வாய பிறப்பறவேண்டும் பத்திமை யும்பெற வேண்டும்"}, {"n": 45, "t": "யாத்திரைப் பத்து", "h": "yaaththiraip_paththu.html", "v": "", "g": "ம - வே", "k": "யாத்திரைப் பத்து யாத்திரைப் பத்து - அனுபவ அதீதம் உரைத்தல் பூவார் சென்னி மன்னனெம் புயங்கப் பெருமான் சிறியோமை"}, {"n": 46, "t": "திருப்படை எழுச்சி", "h": "thiruppatai_ezhussi.html", "v": "", "g": "ச - தோ", "k": "திருப்படை எழுச்சி திருப்படை எழுச்சி - பிரபஞ்சப் போர் ஞானவாள் ஏந்தும்ஐயர் நாதப் பறையறைமின்"}, {"n": 47, "t": "திருவெண்பா", "h": "thiruvenpaa.html", "v": "", "g": "ச - தோ", "k": "திருவெண்பா திருவெண்பா - அணைந்தோர் தன்மை வெய்ய வினையிரண்டும் வெந்தகல மெய்யுருகிப்"}, {"n": 48, "t": "பண்டாய நான்மறை", "h": "pantaaya_naanmarai.html", "v": "", "g": "ந - போ", "k": "பண்டாய நான்மறை பண்டாய நான்மறை பண்டாய நான்மறையும் பாலணுகா மாலயனுங்"}, {"n": 49, "t": "திருப்படையாட்சி", "h": "thiruppataiyaatsi.html", "v": "", "g": "ச - தோ", "k": "திருப்படையாட்சி திருப்படையாட்சி கண்களிரண்டும் அவன்கழல் கண்டு களிப்பன ஆகாதே"}, {"n": 50, "t": "ஆனந்த மாலை", "h": "aanantha_maalai.html", "v": "", "g": "அ - ஓ", "k": "ஆனந்த மாலை ஆனந்த மாலை மின்னே ரனைய பூங்கழல்கள் அடைந்தார் கடந்தார் வியனுலகம்"}, {"n": 51, "t": "அச்சோ பதிகம்", "h": "assoo_pathikam.html", "v": "", "g": "அ - ஓ", "k": "அச்சோ பதிகம் அச்சோ பதிகம் முத்திநெறி அறியாத மூர்க்கரொடு முயல்வேனைப்"}];
+
+var RANGES = [{"label": "1 - 20", "lo": 1, "hi": 20}, {"label": "21 - 40", "lo": 21, "hi": 40}, {"label": "41 - 51", "lo": 41, "hi": 51}];
+var LETTERS = ["அ - ஓ", "க - கோ", "ச - தோ", "ந - போ", "ம - வே"];
+var UNIT = "பதிகம்";
+var SHOW_VENUE = false;
+var VENUE_LABEL = "ஆலயம்";
+var VENUE_UNIT = "ஆலயங்கள்";
+var STORE_KEY = "tvView";
+
+
+const TA_CONSONANTS = {
+  "க": "ka", "ங": "nga", "ச": "sa", "ஜ": "ja", "ஞ": "nya",
+  "ட": "ta", "ண": "na", "த": "tha", "ந": "na", "ன": "na",
+  "ப": "pa", "ம": "ma", "ய": "ya", "ர": "ra", "ற": "ra",
+  "ல": "la", "ள": "la", "ழ": "zha", "வ": "va",
+  "ஶ": "sha", "ஷ": "sha", "ஸ": "sa", "ஹ": "ha"
+};
+const TA_INDEP_VOWELS = {
+  "அ": "a", "ஆ": "aa", "இ": "i", "ஈ": "ii",
+  "உ": "u", "ஊ": "uu", "எ": "e", "ஏ": "ee", "ஐ": "ai",
+  "ஒ": "o", "ஓ": "oo", "ஔ": "au", "ஃ": "h"
+};
+const TA_VOWEL_SIGNS = {
+  "ா": "aa", "ி": "i", "ீ": "ii", "ு": "u", "ூ": "uu",
+  "ெ": "e", "ே": "ee", "ை": "ai", "ொ": "o", "ோ": "oo", "ௌ": "au"
+};
+const TA_PULLI = "்";
+
+function transliterateTamil(str) {
+  let out = "";
+  const n = str.length;
+  let i = 0;
+  while (i < n) {
+    const ch = str[i];
+    const base = TA_CONSONANTS[ch];
+    if (base) {
+      const cons = base.slice(0, -1);
+      const next = str[i + 1];
+      if (next === TA_PULLI) { out += cons; i += 2; continue; }
+      if (next !== undefined && TA_VOWEL_SIGNS[next]) {
+        out += cons + TA_VOWEL_SIGNS[next]; i += 2; continue;
+      }
+      out += base; i += 1; continue;
+    }
+    if (TA_INDEP_VOWELS[ch]) { out += TA_INDEP_VOWELS[ch]; i += 1; continue; }
+    if (TA_VOWEL_SIGNS[ch] || ch === TA_PULLI) { i += 1; continue; }
+    out += ch.toLowerCase(); i += 1;
+  }
+  return out;
+}
+
+const PH_DIGRAPHS = [
+  ["ksh", "ks"], ["bh", "p"], ["ph", "p"], ["dh", "t"], ["th", "t"],
+  ["gh", "k"], ["kh", "k"], ["ch", "s"], ["sh", "s"], ["zh", "l"],
+  ["ny", "n"], ["ae", "e"], ["ou", "au"]
+];
+const PH_SINGLES = {
+  b: "p", d: "t", g: "k", c: "s", j: "s", z: "l", w: "v", q: "k", x: "k", f: "p"
+};
+
+function foldPhonetic(str) {
+  let s = str.toLowerCase();
+  s = s.normalize("NFD").replace(/[̀-ͯ]/g, "");
+  s = s.replace(/[^a-z0-9]/g, "");
+  for (let i = 0; i < PH_DIGRAPHS.length; i++) {
+    s = s.split(PH_DIGRAPHS[i][0]).join(PH_DIGRAPHS[i][1]);
+  }
+  s = s.replace(/[a-z]/g, (c) => PH_SINGLES[c] || c);
+  s = s.replace(/(.)\1+/g, "$1");
+  s = s.replace(/tr/g, "r");
+  s = s.replace(/y$/, "i");
+  s = s.replace(/(.)\1+/g, "$1");
+  return s;
+}
+
+function loosenVowels(folded) {
+  return folded.replace(/o/g, "u").replace(/(.)\1+/g, "$1");
+}
+
+function phoneticKey(str) {
+  return foldPhonetic(transliterateTamil(str));
+}
+
+
+// ---------------------------------------------------------------- state
+var view = { kind: 'alpha', value: null };
+
+var input = document.getElementById('searchInput');
+var clearBtn = document.getElementById('clearSearch');
+var listEl = document.getElementById('list');
+var countEl = document.getElementById('count');
+var emptyEl = document.getElementById('empty');
+var letterWrap = document.getElementById('letterChips');
+
+function chip(label, onClick, isOn) {
+  var b = document.createElement('button');
+  b.className = 'chip' + (isOn ? ' on' : '');
+  b.textContent = label;
+  b.onclick = onClick;
+  return b;
+}
+
+function buildChips() {
+  letterWrap.innerHTML = '';
+  var lang = RS.getLang();
+  // "All" in alphabetical order, at the head of the letter row
+  var firstL = LETTERS[0].split(' - ')[0];
+  var lastL = LETTERS[LETTERS.length - 1].split(' - ').pop();
+  letterWrap.appendChild(allChip(RS.t('all') + ' · ' +
+      RS.convertName(firstL + ' - ' + lastL, lang).replace(' - ', lang === 'en' ? ' – ' : ' - '),
+    function() { setView('alpha', null); }, view.kind === 'alpha'));
+  // Every song in number order (1 - last), next to the alphabetical "All"
+  letterWrap.appendChild(allChip(firstNum() + ' – ' + lastNum(),
+    function() { setView('all', null); }, view.kind === 'all'));
+  LETTERS.forEach(function(name) {
+    letterWrap.appendChild(chip(name, function() { setView('letter', name); },
+      view.kind === 'letter' && view.value === name));
+  });
+  if (SHOW_VENUE) {
+    letterWrap.appendChild(chip(VENUE_LABEL, function() { setView('venue', null); },
+      view.kind === 'venue'));
+  }
+  RS.groupChips(letterWrap, 0);
+  RS.translitTree(letterWrap);
+}
+
+function allChip(label, onClick, isOn) {
+  var b = chip(label, onClick, isOn);
+  b.setAttribute('data-rs-skip', '');   // label is already in the chosen script
+  return b;
+}
+
+function firstNum() {
+  for (var i = 0; i < SONGS.length; i++) if (SONGS[i].n) return SONGS[i].n;
+  return 1;
+}
+function lastNum() {
+  for (var i = SONGS.length - 1; i >= 0; i--) if (SONGS[i].n) return SONGS[i].n;
+  return SONGS.length;
+}
+
+// Sort by the title as it is shown, using that script's alphabet:
+// Tamil order for Tamil, Devanagari order for Devanagari, A-Z for English.
+var COLLATE_LOCALE = { ta: 'ta', dev: 'sa', en: 'en' };
+var sortKeyCache = {};
+function sortAlpha(rows) {
+  var lang = RS.getLang();
+  var cache = sortKeyCache[lang] || (sortKeyCache[lang] = {});
+  var coll;
+  try {
+    coll = new Intl.Collator(COLLATE_LOCALE[lang] || lang, { sensitivity: 'base', numeric: true });
+  } catch (e) {
+    coll = { compare: function(a, b) { return a < b ? -1 : a > b ? 1 : 0; } };
+  }
+  function key(s) {
+    var k = s.h + '|' + s.t;
+    if (!(k in cache)) {
+      var shown = lang === 'ta' ? s.t : RS.convertName(s.t, lang);
+      cache[k] = shown.replace(/^[\s.\-–—'"(]+/, '');
+    }
+    return cache[k];
+  }
+  return rows.slice().sort(function(a, b) {
+    return coll.compare(key(a), key(b)) || ((a.n || 0) - (b.n || 0));
+  });
+}
+
+function setView(kind, value) {
+  view = { kind: kind, value: value };
+  input.value = '';
+  clearBtn.style.display = 'none';
+  buildChips();
+  draw();
+  window.scrollTo(0, 0);
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(view)); } catch (e) {}
+}
+
+// ---------------------------------------------------------------- rendering
+function rowFor(s, withVenue) {
+  var li = document.createElement('li');
+  var a = document.createElement('a');
+  a.href = s.h;
+  var num = document.createElement('span');
+  num.className = 'num';
+  num.textContent = s.d ? s.d : (s.n ? s.n : '');
+  var ttl = document.createElement('span');
+  ttl.className = 'ttl';
+  ttl.textContent = s.t;
+  if (withVenue && s.v) {
+    var v = document.createElement('span');
+    v.className = 'venue';
+    v.textContent = s.v;
+    ttl.appendChild(v);
+  }
+  a.appendChild(num);
+  a.appendChild(ttl);
+  li.appendChild(a);
+  if (RS.fav) RS.fav.decorate(li, s.h, s.t, s.d ? s.d : s.n);
+  return li;
+}
+
+function draw(subset) {
+  var rows = subset;
+  var withVenue = SHOW_VENUE && view.kind !== 'venue';
+  listEl.innerHTML = '';
+  if (!rows) {
+    if (view.kind === 'all') {
+      // unnumbered songs go after the numbered ones
+      rows = SONGS.slice().sort(function(a, b) {
+        return (a.n || Infinity) - (b.n || Infinity) || (a.n ? 0 : a.t.localeCompare(b.t, 'ta'));
+      });
+    } else if (view.kind === 'alpha') {
+      rows = sortAlpha(SONGS);
+    } else if (view.kind === 'range') {
+      var r = RANGES[view.value];
+      rows = SONGS.filter(function(s) { return s.n && s.n >= r.lo && s.n <= r.hi; });
+    } else if (view.kind === 'letter') {
+      rows = sortAlpha(SONGS.filter(function(s) { return s.g === view.value; }));
+    } else {
+      return drawVenues();
+    }
+  }
+  var frag = document.createDocumentFragment();
+  rows.forEach(function(s) { frag.appendChild(rowFor(s, withVenue)); });
+  RS.fill(listEl, frag);
+  countEl.textContent = rows.length + ' ' + UNIT;
+  RS.translitTree(countEl);
+  RS.translitTree(emptyEl);
+  emptyEl.style.display = rows.length ? 'none' : 'block';
+}
+
+function drawVenues() {
+  var byVenue = {};
+  var order = [];
+  SONGS.forEach(function(s) {
+    var v = s.v || s.t;
+    if (!byVenue[v]) { byVenue[v] = []; order.push(v); }
+    byVenue[v].push(s);
+  });
+  order.sort(function(a, b) { return a.localeCompare(b, 'ta'); });
+  var frag = document.createDocumentFragment();
+  order.forEach(function(v) {
+    var head = document.createElement('li');
+    head.className = 'vhead';
+    head.textContent = v + ' (' + byVenue[v].length + ')';
+    frag.appendChild(head);
+    byVenue[v].forEach(function(s) { frag.appendChild(rowFor(s, false)); });
+  });
+  RS.fill(listEl, frag);
+  countEl.textContent = order.length + ' ' + VENUE_UNIT + ' / ' + SONGS.length + ' ' + UNIT;
+  RS.translitTree(countEl);
+  RS.translitTree(emptyEl);
+  emptyEl.style.display = order.length ? 'none' : 'block';
+}
+
+// ---------------------------------------------------------------- search
+function doSearch() {
+  var raw = input.value.trim();
+  if (!raw) {
+    clearBtn.style.display = 'none';
+    buildChips();
+    draw();
+    return;
+  }
+  clearBtn.style.display = 'inline-block';
+  var qLower = raw.toLowerCase();
+  readyKeys();
+  var qNorm = phoneticKey(raw);
+  var qLoose = loosenVowels(qNorm);
+  var lang = RS.getLang();
+  var matches = SONGS.filter(function(s) {
+    if (s.t.toLowerCase().indexOf(qLower) !== -1) return true;
+    if (RS.convertName(s.t, lang).toLowerCase().indexOf(qLower) !== -1) return true;
+    if (s.v && s.v.toLowerCase().indexOf(qLower) !== -1) return true;
+    if (s.d && s.d.indexOf(raw) !== -1) return true;
+    if (String(s.n) === raw) return true;
+    if (qNorm.length >= 2 && s.k.indexOf(qNorm) !== -1) return true;
+    if (qLoose.length >= 3 && loosenVowels(s.k).indexOf(qLoose) !== -1) return true;
+    return false;
+  });
+  draw(matches);
+}
+
+function clearSearch() {
+  input.value = '';
+  doSearch();
+  input.focus();
+}
+
+input.addEventListener('input', doSearch);
+
+// ---------------------------------------------------------------- start
+var keysReady = false;
+function readyKeys() {
+  if (keysReady) return;
+  keysReady = true;
+  SONGS.forEach(function(s) { s.k = phoneticKey(s.k || s.t); });
+}
+
+(function() {
+  try {
+    var saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
+    if (saved && saved.kind) view = saved;
+  } catch (e) {}
+  if (view.kind === 'range') view = { kind: 'alpha', value: null };
+  if (view.kind === 'venue' && !SHOW_VENUE) view = { kind: 'alpha', value: null };
+  buildChips();
+  draw();
+})();
+RS.mount({ picker: '.header', onChange: function () {
+  buildChips();
+  RS.apply();
+  if (input.value.trim()) doSearch(); else draw();
+}});
+</script>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('.dh-tabs a, .dh-icons a');
+  if (!a) return;
+  e.preventDefault();
+  if (a.classList.contains('on')) return;
+  var t = a.getAttribute('data-tab'), href = a.getAttribute('href');
+  if (href.indexOf('home.html') === 0) { try { localStorage.setItem(a.getAttribute('data-key'), t); } catch (x) {} }
+  location.replace(href);
+});
+</script>
+</body>
+</html>

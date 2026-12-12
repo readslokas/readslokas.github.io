@@ -1,0 +1,225 @@
+:root {
+  --ctrl-btn-h: clamp(34px, 9.5vw, 52px);
+}
+
+body {
+  background-color: black;
+  color: white;
+  font-family: Calibri, sans-serif;
+  margin: 0;
+  overflow-y: auto;
+  scroll-behavior: auto;
+}
+
+#controls {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  background-color: #222;
+  padding: 4px;
+  box-sizing: border-box;
+  z-index: 1000;
+  will-change: transform;
+}
+
+#controls button {
+  flex: 1;
+  font-size: clamp(0.9em, 2.6vw, 1.3em);
+  padding: 6px 0;
+  cursor: pointer;
+  border: none;
+  background-color: #444;
+  color: white;
+  margin: 4px;
+  border-radius: 4px;
+  height: var(--ctrl-btn-h);
+  box-sizing: border-box;
+}
+
+#controls button.active {
+  background-color: #2467b3;
+}
+
+#controls button.home-btn {
+  flex: 0 0 auto;
+  width: var(--ctrl-btn-h);
+  min-width: var(--ctrl-btn-h);
+  background-color: #dbbf79;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  overflow: hidden;
+}
+
+#controls button.home-btn .home-ico {
+  font-size: calc(var(--ctrl-btn-h) * 0.5);
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* speed bar: [home] [play] [<<] [<] [2.0x] [>] [>>]
+   The five buttons share the width equally; the speed readout is a small
+   fixed-width button between them. */
+#controls button.spd {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0;
+  font-weight: 700;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+}
+#controls button.spd.small {
+  font-size: clamp(1.3em, 5.5vw, 1.9em);
+  line-height: 1;
+}
+/* the big step (1.0x) keeps its own colour */
+#controls button.spd.big {
+  background-color: #2467b3;
+  font-size: clamp(1.05em, 4.2vw, 1.5em);
+}
+#controls button.spd.play {
+  background-color: #2e7d32;
+}
+#controls button.spd.play.playing {
+  background-color: #b8860b;
+}
+#controls button.spd.read {
+  flex: 0 0 3.3em;
+  background-color: #1a1a1a;
+  border: 1px solid #777;
+  font-size: clamp(0.72em, 2.9vw, 0.95em);
+  white-space: nowrap;
+}
+#controls button.spd.read.paused {
+  opacity: 0.55;
+}
+
+.content {
+  margin-top: calc(var(--ctrl-btn-h) + 20px);
+  padding: 12px;
+}
+
+p {
+  font-size: calc(1.6vw + 1.4em);
+  word-wrap: break-word;
+}
+
+/* The edition's own apparatus under a pathigam — variant readings, the temple's
+   whereabouts, the names of the deities. Set apart from the verses. */
+p.apparatus {
+  font-size: calc(0.8vw + 0.82em);
+  color: #b9b0a0;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  margin-top: 1.6em;
+  padding-top: 0.8em;
+  line-height: 1.5;
+}
+
+/* -------------------------------------------------
+   Search bar (sits just below the speed buttons)
+------------------------------------------------- */
+
+#searchBar {
+  position: fixed;
+  left: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background-color: rgba(34, 34, 34, 0.45);
+  padding: 4px 6px;
+  box-sizing: border-box;
+  z-index: 999;
+  will-change: transform;
+}
+
+#searchBar input[type="text"] {
+  flex: 1 1 auto;
+  min-width: 0;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #fff;
+  border-radius: 4px;
+  padding: 6px 8px;
+  font-size: clamp(0.85em, 2.6vw, 1.15em);
+  box-sizing: border-box;
+  height: calc(var(--ctrl-btn-h) * 0.72);
+}
+
+#searchBar input[type="text"]::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+#searchBar button {
+  flex: 0 0 auto;
+  min-width: calc(var(--ctrl-btn-h) * 0.72);
+  height: calc(var(--ctrl-btn-h) * 0.72);
+  background-color: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: clamp(0.85em, 2.6vw, 1.1em);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+#searchBar button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* the script picker: a quiet pill at the right end of the search row */
+#searchBar .rs-lang {
+  flex: 0 0 auto;
+  max-width: 34vw;
+  height: calc(var(--ctrl-btn-h) * 0.72);
+  box-sizing: border-box;
+  padding: 0 22px 0 10px;
+  margin: 0;
+  font-size: clamp(0.8em, 2.8vw, 1em);
+  font-weight: 600;
+  color: #fff;
+  background-color: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='%23ffffff' stroke-width='2'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 7px center;
+  background-size: 9px;
+}
+#searchBar .rs-lang option {
+  color: #000;
+  background: #fff;
+}
+
+#searchBar .search-count:empty {
+  display: none;
+}
+
+#searchBar .search-count {
+  flex: 0 0 auto;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.8em;
+  min-width: 2.6em;
+  text-align: center;
+}
+
+.sloka-line.search-match {
+  background-color: rgba(255, 235, 59, 0.35);
+  border-radius: 3px;
+}
+
+.sloka-line.search-match-current {
+  background-color: rgba(255, 152, 0, 0.65);
+  border-radius: 3px;
+}

@@ -1020,7 +1020,7 @@
       if (!v) v = localStorage.getItem(KEY);
       if (v && LANGS.indexOf(v) !== -1) return v;
     } catch (e) {}
-    return 'ta';
+    return 'en';
   }
   function setLang(v) {
     if (LANGS.indexOf(v) === -1) return;
